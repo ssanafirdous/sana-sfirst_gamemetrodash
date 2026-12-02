@@ -1,0 +1,6 @@
+{
+  "name": "Metro Dash",
+  "description": "A fast-paced 3D endless runner on city railway tracks with unlockable runners, power-up upgrades, and dynamic obstacles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

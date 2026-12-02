@@ -1,0 +1,1652 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Metro Dash — 3D Endless Runner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a20e3bcdee8259cc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FFB800',
+        'on-gold': '#2A1800',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#004BD3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D63FF',
+        'light-on-primary-container': '#F6F5FF',
+        'light-secondary': '#455BA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9EB3FF',
+        'light-on-secondary-container': '#2C4387',
+        'light-tertiary': '#9F3300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C94300',
+        'light-on-tertiary-container': '#FFF4F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E6',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FF',
+        'light-surface-container': '#EDEDFA',
+        'light-surface-container-high': '#E7E7F4',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F5',
+        'light-on-surface-variant': '#434656',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C5D8',
+        'light-inverse-surface': '#2E303A',
+        'light-inverse-on-surface': '#EFF0FD',
+        'light-inverse-primary': '#B5C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00297B',
+        'dark-primary-container': '#1D63FF',
+        'dark-on-primary-container': '#F6F5FF',
+        'dark-secondary': '#B5C4FF',
+        'dark-on-secondary': '#102B6F',
+        'dark-secondary-container': '#2E4589',
+        'dark-on-secondary-container': '#A1B6FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#C94300',
+        'dark-on-tertiary-container': '#FFF4F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131C',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131C',
+        'dark-surface-dim': '#11131C',
+        'dark-surface-bright': '#373943',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434656',
+        'dark-on-surface-variant': '#C3C5D8',
+        'dark-outline': '#8D90A2',
+        'dark-outline-variant': '#434656',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E303A',
+        'dark-inverse-primary': '#0051E1',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Ceviche One"', 'sans-serif'],
+        'headline': ['"Ceviche One"', 'sans-serif'],
+        'title': ['"Truculenta"', 'sans-serif'],
+        'body': ['"Truculenta"', 'sans-serif'],
+        'label': ['"Truculenta"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-hud': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Ceviche+One&amp;family=Source+Code+Pro:wght@700&amp;family=Truculenta:opsz,wght@12..72,500;12..72,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-light-on-surface font-body relative min-h-screen w-full overflow-hidden">
+
+  <!-- 3D WebGL Game Viewport -->
+  <div id="canvas-container" class="fixed inset-0 z-0 w-full min-h-screen">
+    <canvas id="game-canvas" aria-label="Metro Dash 3D game world"></canvas>
+  </div>
+
+  <!-- Fallback / Loading Banner (hidden once Three.js initializes) -->
+  <div id="loading-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-light-primary text-light-on-primary p-gutter-lg">
+    <h1 class="font-headline text-display-lg-mobile md:text-display-lg tracking-wide" data-design-text-token="display-lg-mobile">METRO DASH</h1>
+    <p class="font-body text-body-md mt-2" data-design-text-token="body-md">Preparing railway tracks...</p>
+  </div>
+
+  <!-- In-Game HUD (Visible while Playing) -->
+  <header id="hud-overlay" class="hidden fixed inset-x-0 top-0 z-20 p-gutter-md md:p-gutter-lg pointer-events-none">
+    <div class="max-w-5xl mx-auto flex items-start justify-between gap-gutter-sm">
+      <!-- Score & Coins Cluster -->
+      <div class="flex flex-col gap-gutter-sm pointer-events-auto">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-dark-surface-container/90 text-dark-on-surface border-2 border-dark-outline-variant">
+            <span class="font-mono text-mono-hud tabular-nums" id="hud-score" data-design-text-token="mono-hud">000000</span>
+            <span id="hud-multiplier" class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">x1</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-gold text-on-gold border-b-4 border-warning">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <span class="font-mono text-mono-hud tabular-nums" id="hud-coins" data-design-text-token="mono-hud">0</span>
+          </div>
+        </div>
+
+        <!-- Active Power-Up Timers -->
+        <div id="hud-powerups" class="flex flex-wrap items-center gap-gutter-xs"></div>
+      </div>
+
+      <!-- Quick Controls Cluster -->
+      <div class="flex items-center gap-gutter-sm pointer-events-auto">
+        <button id="hud-sound-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sound" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+          <span class="material-symbols-outlined text-title-lg" id="hud-sound-icon">volume_up</span>
+        </button>
+
+        <button id="hud-pause-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause run" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+          <span class="material-symbols-outlined text-title-lg">pause</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Control Hint Toast at start of run -->
+  <div id="control-hint" class="hidden fixed inset-x-0 bottom-8 z-20 flex justify-center pointer-events-none px-gutter-md">
+    <div class="px-gutter-md py-2 rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline-variant">
+      <span class="font-body text-label-sm" data-design-text-token="label-sm">Swipe or Arrow Keys: Move, Jump &amp; Slide</span>
+    </div>
+  </div>
+
+  <!-- HOME SCREEN OVERLAY -->
+  <main id="home-screen" class="fixed inset-0 z-30 flex flex-col justify-between p-gutter-md md:p-gutter-lg pointer-events-none">
+    <!-- Top Cluster: Stats Bar + Title Banner -->
+    <div class="w-full flex flex-col items-center gap-gutter-md">
+      <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-gutter-sm pointer-events-auto">
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <div class="flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">BEST</span>
+            <span class="font-mono text-mono-hud text-light-primary tabular-nums" id="home-highscore" data-design-text-token="mono-hud">0</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-gold text-on-gold border-b-4 border-warning">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <span class="font-mono text-mono-hud tabular-nums" id="home-coins" data-design-text-token="mono-hud">0</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="home-sound-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sound" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+            <span class="material-symbols-outlined text-title-lg" id="home-sound-icon">volume_up</span>
+          </button>
+
+          <button id="home-settings-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+            <span class="material-symbols-outlined text-title-lg">settings</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title Banner -->
+      <div class="max-w-lg w-full mx-auto text-center pointer-events-none">
+        <div class="inline-block px-gutter-lg py-gutter-sm rounded-xl bg-dark-surface-container/85 border-2 border-gold">
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-gold tracking-wide leading-none" data-design-text-token="display-lg-mobile">METRO DASH</h1>
+          <p class="font-body text-label-sm text-dark-on-surface mt-1" data-design-text-token="label-sm">Active Runner: <span id="home-active-char" class="text-gold">Dash</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action Dock -->
+    <div class="max-w-md w-full mx-auto flex flex-col gap-gutter-sm pointer-events-auto pb-gutter-sm">
+      <button id="home-play-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-full bg-light-primary text-light-on-primary border-b-4 border-light-secondary font-body text-headline-md transition-transform duration-state-change ease-state-change hover:brightness-110 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="headline-md">Play Run</span>
+      </button>
+
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button id="home-chars-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_run</span>
+          <span data-design-text-token="label-lg">Runners</span>
+        </button>
+
+        <a href="../shop/Shop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-lg">Shop</span>
+        </a>
+
+        <button id="home-settings-btn-2" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- CHARACTER SELECTION MODAL -->
+  <section id="characters-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-dark-scrim/70 p-gutter-md" aria-modal="true" role="dialog" aria-labelledby="chars-modal-title">
+    <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-xl bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant p-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+        <div>
+          <h2 id="chars-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg-mobile">Select Runner</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Unlock new outfits and jump animations with coins.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gold text-on-gold">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <span class="font-mono text-title-md tabular-nums" id="chars-coin-bank" data-design-text-token="title-md">0</span>
+          </div>
+          <button id="chars-close-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close character select" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md overflow-y-auto pr-1">
+        <!-- Populated dynamically from CHARACTERS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS MODAL -->
+  <section id="settings-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-dark-scrim/70 p-gutter-md" aria-modal="true" role="dialog" aria-labelledby="settings-modal-title">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h2 id="settings-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg-mobile">Settings</h2>
+        <button id="settings-close-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <!-- Sound Effects Toggle -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low cursor-pointer">
+          <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Sound Effects</span>
+          <button id="toggle-sfx" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <!-- Control Hints Toggle -->
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low cursor-pointer">
+          <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Control Hints</span>
+          <button id="toggle-hints" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </div>
+
+      <div class="p-gutter-md rounded-md bg-light-surface-container text-light-on-surface-variant">
+        <p class="font-body text-label-sm text-light-on-surface mb-1" data-design-text-token="label-sm">Controls</p>
+        <p class="font-body text-body-md" data-design-text-token="body-md">Swipe or use Arrow Keys / WASD to switch lanes, jump over barriers, and slide under signs.</p>
+      </div>
+
+      <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <button id="settings-reset-btn" type="button" class="px-gutter-md py-2.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-lg hover:brightness-95">
+          <span data-design-text-token="label-lg">Reset High Score</span>
+        </button>
+        <button id="settings-done-btn" type="button" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:brightness-110">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- PAUSE MODAL -->
+  <section id="pause-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-dark-scrim/70 p-gutter-md" aria-modal="true" role="dialog" aria-labelledby="pause-modal-title">
+    <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md text-center">
+      <h2 id="pause-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg-mobile">Run Paused</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">The inspector is right behind you. Ready to sprint?</p>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="pause-resume-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-3 px-gutter-lg rounded-full bg-light-primary text-light-on-primary border-b-4 border-light-secondary font-body text-label-lg hover:brightness-110">
+          <span data-design-text-token="label-lg">Resume Run</span>
+        </button>
+        <button id="pause-restart-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full py-3 px-gutter-lg rounded-full bg-light-surface-container-high text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-highest">
+          <span data-design-text-token="label-lg">Restart Run</span>
+        </button>
+        <button id="pause-settings-btn" type="button" class="w-full py-2.5 px-gutter-lg rounded-full bg-light-surface-container text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Settings</span>
+        </button>
+        <button id="pause-home-btn" type="button" class="w-full py-2.5 px-gutter-lg rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Back to Home</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER MODAL -->
+  <section id="gameover-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-dark-scrim/75 p-gutter-md" aria-modal="true" role="dialog" aria-labelledby="gameover-modal-title">
+    <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md text-center">
+      <div>
+        <span id="gameover-record-badge" class="hidden inline-block px-3 py-1 rounded-full bg-gold text-on-gold font-body text-label-sm mb-2" data-design-text-token="label-sm">NEW HIGH SCORE!</span>
+        <h2 id="gameover-modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-error" data-design-text-token="headline-lg-mobile">Busted!</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">The railway inspector caught up to you.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Final Score</span>
+          <span id="gameover-score" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">0</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Coins Earned</span>
+          <span id="gameover-coins" class="font-mono text-headline-md text-warning tabular-nums" data-design-text-token="headline-md">+0</span>
+        </article>
+      </div>
+
+      <div class="flex items-center justify-between px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface">
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">All-Time Best</span>
+        <span id="gameover-highscore" class="font-mono text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">0</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="gameover-retry-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-3.5 px-gutter-lg rounded-full bg-light-primary text-light-on-primary border-b-4 border-light-secondary font-body text-label-lg hover:brightness-110">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-lg">Play Again</span>
+        </button>
+
+        <button id="gameover-home-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-3 px-gutter-lg rounded-full bg-light-surface-container-high text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-highest">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Home</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. PERSISTENCE & GAME STATE
+      // =========================================================================
+      const STORAGE_KEY = 'metro_dash_save_v1';
+      let saveData = {
+        highScore: 0,
+        coins: 120,
+        unlockedCharacters: ['dash'],
+        selectedCharacter: 'dash',
+        soundEnabled: true,
+        hintsEnabled: true
+      };
+
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            saveData = Object.assign({}, saveData, parsed);
+          }
+        } catch (e) {}
+      }
+
+      function persistSave() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+        } catch (e) {}
+      }
+
+      loadSave();
+
+      const CHARACTERS = [
+        {
+          id: 'dash',
+          name: 'Dash',
+          role: 'Street Sprinter',
+          desc: 'Electric cobalt hoodie, neon kicks, and crisp front-flip jumps.',
+          cost: 0,
+          primaryColor: 0x1D63FF,
+          accentColor: 0xFFB800,
+          skinColor: 0xF5C6A5,
+          pantsColor: 0x1E293B,
+          shoeColor: 0xFFFFFF,
+          jumpStyle: 'flip'
+        },
+        {
+          id: 'nova',
+          name: 'Nova',
+          role: 'Jetpack Ace',
+          desc: 'Turbo orange flight suit, cyber visor, and 360-degree air spins.',
+          cost: 100,
+          primaryColor: 0xF56225,
+          accentColor: 0x38BDF8,
+          skinColor: 0xE0AC8B,
+          pantsColor: 0x334155,
+          shoeColor: 0xFFB800,
+          jumpStyle: 'spin'
+        },
+        {
+          id: 'kicks',
+          name: 'Kicks',
+          role: 'Trackstar',
+          desc: 'Emerald varsity jacket, gold headphones, and high-altitude leaps.',
+          cost: 250,
+          primaryColor: 0x16A34A,
+          accentColor: 0xFFB800,
+          skinColor: 0x8D5524,
+          pantsColor: 0x111827,
+          shoeColor: 0xEF4444,
+          jumpStyle: 'flip'
+        },
+        {
+          id: 'volt',
+          name: 'Volt',
+          role: 'Stunt Legend',
+          desc: 'Crimson stunt armor, lightning crest, and corkscrew aerials.',
+          cost: 500,
+          primaryColor: 0xDC2626,
+          accentColor: 0xFACC15,
+          skinColor: 0xF1C27D,
+          pantsColor: 0x1F2937,
+          shoeColor: 0xFACC15,
+          jumpStyle: 'spin'
+        }
+      ];
+
+      // =========================================================================
+      // 2. WEB AUDIO SYNTHESIZER (Zero external audio files)
+      // =========================================================================
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!saveData.soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, endFreq, duration, type, gainVal) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== freq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(gainVal || 0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      const SFX = {
+        coin(combo) {
+          const base = 780 + Math.min(combo, 10) * 40;
+          playTone(base, base * 1.35, 0.11, 'triangle', 0.12);
+        },
+        jump() {
+          playTone(220, 520, 0.18, 'sine', 0.14);
+        },
+        slide() {
+          playTone(340, 120, 0.16, 'sawtooth', 0.08);
+        },
+        lane() {
+          playTone(280, 360, 0.07, 'sine', 0.07);
+        },
+        powerup() {
+          playTone(440, 880, 0.22, 'triangle', 0.15);
+          setTimeout(() => playTone(660, 1180, 0.22, 'triangle', 0.12), 80);
+        },
+        crash() {
+          playTone(180, 45, 0.35, 'sawtooth', 0.22);
+        },
+        click() {
+          playTone(520, 620, 0.05, 'sine', 0.08);
+        }
+      };
+
+      // =========================================================================
+      // 3. THREE.JS SCENE SETUP
+      // =========================================================================
+      const canvas = document.getElementById('game-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x7DD3FC);
+      scene.fog = new THREE.Fog(0x7DD3FC, 35, 115);
+
+      const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 160);
+      camera.position.set(0, 5.2, 8.5);
+      camera.lookAt(0, 1.8, -10);
+
+      // Lighting
+      const hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0x334155, 0.85);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xFFFBEB, 1.05);
+      dirLight.position.set(14, 24, 12);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 2;
+      dirLight.shadow.camera.far = 80;
+      dirLight.shadow.camera.left = -20;
+      dirLight.shadow.camera.right = 20;
+      dirLight.shadow.camera.top = 20;
+      dirLight.shadow.camera.bottom = -20;
+      scene.add(dirLight);
+
+      // =========================================================================
+      // 4. WORLD GEOMETRY & POOLS
+      // =========================================================================
+      const LANE_X = [-2.7, 0, 2.7];
+      const TRACK_LENGTH = 20;
+      const TRACK_COUNT = 8;
+
+      // Ground plane
+      const groundMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 220), groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.set(0, -0.05, -70);
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      // Track segments pool
+      const trackSegments = [];
+      const railMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.6, roughness: 0.3 });
+      const tieMat = new THREE.MeshLambertMaterial({ color: 0x78350F });
+      const gravelMat = new THREE.MeshLambertMaterial({ color: 0x64748B });
+      const platformMat = new THREE.MeshLambertMaterial({ color: 0xE2E8F0 });
+      const yellowLineMat = new THREE.MeshLambertMaterial({ color: 0xFACC15 });
+
+      const buildingColors = [0x3B82F6, 0xEC4899, 0xF59E0B, 0x10B981, 0x8B5CF6, 0x06B6D4];
+
+      function createTrackSegment(zPos) {
+        const group = new THREE.Group();
+        group.position.z = zPos;
+
+        // Track bed
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.2, TRACK_LENGTH), gravelMat);
+        bed.position.y = -0.1;
+        bed.receiveShadow = true;
+        group.add(bed);
+
+        // Rails & sleepers for 3 lanes
+        for (let l = 0; l < 3; l++) {
+          const lx = LANE_X[l];
+          const railL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, TRACK_LENGTH), railMat);
+          railL.position.set(lx - 0.65, 0.07, 0);
+          group.add(railL);
+
+          const railR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, TRACK_LENGTH), railMat);
+          railR.position.set(lx + 0.65, 0.07, 0);
+          group.add(railR);
+
+          for (let t = -TRACK_LENGTH / 2 + 1; t < TRACK_LENGTH / 2; t += 2) {
+            const tie = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.35), tieMat);
+            tie.position.set(lx, 0.02, t);
+            tie.receiveShadow = true;
+            group.add(tie);
+          }
+        }
+
+        // Side subway platforms
+        const platL = new THREE.Mesh(new THREE.BoxGeometry(4, 1.1, TRACK_LENGTH), platformMat);
+        platL.position.set(-7.1, 0.5, 0);
+        platL.receiveShadow = true;
+        group.add(platL);
+
+        const trimL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.15, TRACK_LENGTH), yellowLineMat);
+        trimL.position.set(-5.2, 1.05, 0);
+        group.add(trimL);
+
+        const platR = new THREE.Mesh(new THREE.BoxGeometry(4, 1.1, TRACK_LENGTH), platformMat);
+        platR.position.set(7.1, 0.5, 0);
+        platR.receiveShadow = true;
+        group.add(platR);
+
+        const trimR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.15, TRACK_LENGTH), yellowLineMat);
+        trimR.position.set(5.2, 1.05, 0);
+        group.add(trimR);
+
+        // Station pillars & overhead arch every other segment
+        if (Math.round(Math.abs(zPos) / TRACK_LENGTH) % 2 === 0) {
+          const pillarMat = new THREE.MeshLambertMaterial({ color: 0x1D63FF });
+          const pL = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5.5, 0.5), pillarMat);
+          pL.position.set(-5.6, 3.5, 0);
+          pL.castShadow = true;
+          group.add(pL);
+
+          const pR = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5.5, 0.5), pillarMat);
+          pR.position.set(5.6, 3.5, 0);
+          pR.castShadow = true;
+          group.add(pR);
+
+          const arch = new THREE.Mesh(new THREE.BoxGeometry(12, 0.6, 0.8), pillarMat);
+          arch.position.set(0, 6.2, 0);
+          group.add(arch);
+        }
+
+        // Colorful city buildings in background
+        for (const side of [-1, 1]) {
+          const h = 10 + Math.random() * 14;
+          const bColor = buildingColors[Math.floor(Math.random() * buildingColors.length)];
+          const bldg = new THREE.Mesh(
+            new THREE.BoxGeometry(7, h, TRACK_LENGTH - 2),
+            new THREE.MeshLambertMaterial({ color: bColor })
+          );
+          bldg.position.set(side * (13.5 + Math.random() * 2), h / 2 - 0.5, 0);
+          group.add(bldg);
+
+          // Glowing windows strip
+          const winMat = new THREE.MeshBasicMaterial({ color: 0xFEF08A });
+          const win = new THREE.Mesh(new THREE.BoxGeometry(0.2, h * 0.6, TRACK_LENGTH * 0.6), winMat);
+          win.position.set(side * 9.9, h * 0.45, 0);
+          group.add(win);
+        }
+
+        scene.add(group);
+        return group;
+      }
+
+      for (let i = 0; i < TRACK_COUNT; i++) {
+        trackSegments.push(createTrackSegment(10 - i * TRACK_LENGTH));
+      }
+
+      // =========================================================================
+      // 5. 3D CHARACTER BUILDER (PLAYER & INSPECTOR)
+      // =========================================================================
+      function buildRunnerMesh(charConfig) {
+        const root = new THREE.Group();
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const jacketMat = new THREE.MeshLambertMaterial({ color: charConfig.primaryColor });
+        const accentMat = new THREE.MeshLambertMaterial({ color: charConfig.accentColor });
+        const skinMat = new THREE.MeshLambertMaterial({ color: charConfig.skinColor });
+        const pantsMat = new THREE.MeshLambertMaterial({ color: charConfig.pantsColor });
+        const shoeMat = new THREE.MeshLambertMaterial({ color: charConfig.shoeColor });
+
+        // Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.9, 0.45), jacketMat);
+        torso.position.y = 1.25;
+        torso.castShadow = true;
+        bodyGroup.add(torso);
+
+        // Backpack / Jetpack mount
+        const pack = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.65, 0.25), accentMat);
+        pack.position.set(0, 1.3, 0.3);
+        bodyGroup.add(pack);
+
+        // Head
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.55), skinMat);
+        head.position.y = 2.05;
+        head.castShadow = true;
+        bodyGroup.add(head);
+
+        // Cap / Visor
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.62), accentMat);
+        cap.position.set(0, 2.35, -0.05);
+        bodyGroup.add(cap);
+
+        // Arms
+        const armL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.75, 0.24), jacketMat);
+        armL.position.set(-0.52, 1.25, 0);
+        armL.castShadow = true;
+        bodyGroup.add(armL);
+
+        const armR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.75, 0.24), jacketMat);
+        armR.position.set(0.52, 1.25, 0);
+        armR.castShadow = true;
+        bodyGroup.add(armR);
+
+        // Legs
+        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.75, 0.28), pantsMat);
+        legL.position.set(-0.2, 0.45, 0);
+        legL.castShadow = true;
+        bodyGroup.add(legL);
+
+        const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.42), shoeMat);
+        shoeL.position.set(0, -0.35, -0.06);
+        legL.add(shoeL);
+
+        const legR = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.75, 0.28), pantsMat);
+        legR.position.set(0.2, 0.45, 0);
+        legR.castShadow = true;
+        bodyGroup.add(legR);
+
+        const shoeR = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.42), shoeMat);
+        shoeR.position.set(0, -0.35, -0.06);
+        legR.add(shoeR);
+
+        // Jetpack flames (visible only during jetpack powerup)
+        const flameMat = new THREE.MeshBasicMaterial({ color: 0xFF6B00 });
+        const flameL = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.6, 8), flameMat);
+        flameL.rotation.x = Math.PI;
+        flameL.position.set(-0.18, 0.8, 0.35);
+        flameL.visible = false;
+        bodyGroup.add(flameL);
+
+        const flameR = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.6, 8), flameMat);
+        flameR.rotation.x = Math.PI;
+        flameR.position.set(0.18, 0.8, 0.35);
+        flameR.visible = false;
+        bodyGroup.add(flameR);
+
+        return { root, bodyGroup, armL, armR, legL, legR, flameL, flameR };
+      }
+
+      let playerRig = buildRunnerMesh(CHARACTERS.find(c => c.id === saveData.selectedCharacter) || CHARACTERS[0]);
+      scene.add(playerRig.root);
+
+      function rebuildPlayerCharacter() {
+        const pos = playerRig.root.position.clone();
+        scene.remove(playerRig.root);
+        const charCfg = CHARACTERS.find(c => c.id === saveData.selectedCharacter) || CHARACTERS[0];
+        playerRig = buildRunnerMesh(charCfg);
+        playerRig.root.position.copy(pos);
+        scene.add(playerRig.root);
+      }
+
+      // Pursuing Inspector
+      const inspectorRig = buildRunnerMesh({
+        primaryColor: 0x1E3A8A,
+        accentColor: 0xFACC15,
+        skinColor: 0xF5C6A5,
+        pantsColor: 0x0F172A,
+        shoeColor: 0x111827
+      });
+      inspectorRig.root.scale.set(1.12, 1.12, 1.12);
+      inspectorRig.root.position.set(0, 0, 4.2);
+      scene.add(inspectorRig.root);
+
+      // =========================================================================
+      // 6. OBSTACLES, TRAINS, COINS & POWER-UPS
+      // =========================================================================
+      const activeObstacles = [];
+      const activeCoins = [];
+      const activePowerups = [];
+
+      const coinGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.14, 16);
+      coinGeo.rotateX(Math.PI / 2);
+      const coinMat = new THREE.MeshStandardMaterial({ color: 0xFFB800, emissive: 0x996500, emissiveIntensity: 0.35, metalness: 0.7, roughness: 0.2 });
+
+      const trainColors = [0xEF4444, 0x2563EB, 0x10B981, 0xF97316];
+
+      function spawnTrain(lane, zPos, moving) {
+        const group = new THREE.Group();
+        const color = trainColors[Math.floor(Math.random() * trainColors.length)];
+        const bodyMat = new THREE.MeshLambertMaterial({ color });
+        const roofMat = new THREE.MeshLambertMaterial({ color: 0xE2E8F0 });
+        const glassMat = new THREE.MeshBasicMaterial({ color: 0x0F172A });
+        const headlightMat = new THREE.MeshBasicMaterial({ color: 0xFEF08A });
+
+        const length = 12;
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.15, 2.9, length), bodyMat);
+        body.position.y = 1.65;
+        body.castShadow = true;
+        body.receiveShadow = true;
+        group.add(body);
+
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.3, length - 0.4), roofMat);
+        roof.position.y = 3.2;
+        group.add(roof);
+
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.9, 0.12), glassMat);
+        windshield.position.set(0, 2.2, length / 2 + 0.02);
+        group.add(windshield);
+
+        const lightL = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), headlightMat);
+        lightL.position.set(-0.65, 1.1, length / 2 + 0.05);
+        group.add(lightL);
+
+        const lightR = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), headlightMat);
+        lightR.position.set(0.65, 1.1, length / 2 + 0.05);
+        group.add(lightR);
+
+        group.position.set(LANE_X[lane], 0, zPos);
+        scene.add(group);
+
+        activeObstacles.push({
+          mesh: group,
+          lane,
+          type: 'train',
+          minY: 0,
+          maxY: 3.3,
+          halfDepth: length / 2,
+          speedOffset: moving ? 10 : 0
+        });
+      }
+
+      function spawnBarrier(lane, zPos) {
+        const group = new THREE.Group();
+        const barMat = new THREE.MeshLambertMaterial({ color: 0xEF4444 });
+        const stripeMat = new THREE.MeshLambertMaterial({ color: 0xFFFFFF });
+        const postMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+
+        const board = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.65, 0.3), barMat);
+        board.position.y = 0.85;
+        board.castShadow = true;
+        group.add(board);
+
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.66, 0.32), stripeMat);
+        stripe.position.y = 0.85;
+        group.add(stripe);
+
+        for (const sx of [-0.8, 0.8]) {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.1, 0.25), postMat);
+          post.position.set(sx, 0.55, 0);
+          group.add(post);
+        }
+
+        group.position.set(LANE_X[lane], 0, zPos);
+        scene.add(group);
+
+        activeObstacles.push({
+          mesh: group,
+          lane,
+          type: 'low_barrier',
+          minY: 0,
+          maxY: 1.15,
+          halfDepth: 0.4,
+          speedOffset: 0
+        });
+      }
+
+      function spawnSignboard(lane, zPos) {
+        const group = new THREE.Group();
+        const signMat = new THREE.MeshLambertMaterial({ color: 0xFACC15 });
+        const postMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
+
+        const board = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.9, 0.3), signMat);
+        board.position.y = 1.9;
+        board.castShadow = true;
+        group.add(board);
+
+        for (const sx of [-0.95, 0.95]) {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.4, 0.2), postMat);
+          post.position.set(sx, 1.2, 0);
+          group.add(post);
+        }
+
+        group.position.set(LANE_X[lane], 0, zPos);
+        scene.add(group);
+
+        activeObstacles.push({
+          mesh: group,
+          lane,
+          type: 'high_sign',
+          minY: 1.35,
+          maxY: 2.8,
+          halfDepth: 0.4,
+          speedOffset: 0
+        });
+      }
+
+      function spawnCoinRow(lane, startZ, count, yHeight, arc) {
+        for (let i = 0; i < count; i++) {
+          const mesh = new THREE.Mesh(coinGeo, coinMat);
+          const y = arc ? yHeight + Math.sin((i / Math.max(1, count - 1)) * Math.PI) * 1.8 : yHeight;
+          mesh.position.set(LANE_X[lane], y, startZ - i * 2.2);
+          scene.add(mesh);
+          activeCoins.push({ mesh, collected: false });
+        }
+      }
+
+      const POWERUP_TYPES = [
+        { id: 'magnet', label: 'Magnet', color: 0xEF4444, duration: 9 },
+        { id: 'jetpack', label: 'Jetpack', color: 0xF97316, duration: 6 },
+        { id: 'sneakers', label: 'Sneakers', color: 0x22C55E, duration: 9 },
+        { id: 'multiplier', label: '2x Score', color: 0xFFB800, duration: 10 }
+      ];
+
+      function spawnPowerup(lane, zPos) {
+        const cfg = POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
+        const group = new THREE.Group();
+        const orb = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.55, 0),
+          new THREE.MeshStandardMaterial({ color: cfg.color, emissive: cfg.color, emissiveIntensity: 0.45 })
+        );
+        group.add(orb);
+        group.position.set(LANE_X[lane], 1.25, zPos);
+        scene.add(group);
+        activePowerups.push({ mesh: group, type: cfg.id, label: cfg.label, duration: cfg.duration });
+      }
+
+      function clearEntities() {
+        for (const o of activeObstacles) scene.remove(o.mesh);
+        for (const c of activeCoins) scene.remove(c.mesh);
+        for (const p of activePowerups) scene.remove(p.mesh);
+        activeObstacles.length = 0;
+        activeCoins.length = 0;
+        activePowerups.length = 0;
+      }
+
+      // =========================================================================
+      // 7. GAMEPLAY LOOP STATE & CONTROLS
+      // =========================================================================
+      let gameState = 'HOME'; // HOME | PLAYING | PAUSED | GAMEOVER
+      let currentLane = 1;
+      let targetX = LANE_X[1];
+      let playerY = 0;
+      let velocityY = 0;
+      let isJumping = false;
+      let isSliding = false;
+      let slideTimer = 0;
+      let runTime = 0;
+      let speed = 18;
+      let score = 0;
+      let runCoins = 0;
+      let coinCombo = 0;
+      let spawnCooldown = 0;
+
+      const activeEffects = {
+        magnet: 0,
+        jetpack: 0,
+        sneakers: 0,
+        multiplier: 0
+      };
+
+      function switchLane(dir) {
+        if (gameState !== 'PLAYING') return;
+        const next = Math.max(0, Math.min(2, currentLane + dir));
+        if (next !== currentLane) {
+          currentLane = next;
+          targetX = LANE_X[currentLane];
+          SFX.lane();
+        }
+      }
+
+      function triggerJump() {
+        if (gameState !== 'PLAYING') return;
+        if (activeEffects.jetpack > 0) return;
+        if (!isJumping) {
+          isJumping = true;
+          isSliding = false;
+          slideTimer = 0;
+          const hasSneakers = activeEffects.sneakers > 0;
+          velocityY = hasSneakers ? 19.5 : 14.5;
+          SFX.jump();
+        }
+      }
+
+      function triggerSlide() {
+        if (gameState !== 'PLAYING') return;
+        if (activeEffects.jetpack > 0) return;
+        if (isJumping) {
+          velocityY = -24; // Fast slam down
+        }
+        isSliding = true;
+        slideTimer = 0.65;
+        SFX.slide();
+      }
+
+      // Keyboard controls
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') switchLane(-1);
+        else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') switchLane(1);
+        else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') triggerJump();
+        else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') triggerSlide();
+        else if ((e.key === 'Escape' || e.key === 'p' || e.key === 'P') && gameState === 'PLAYING') pauseGame();
+      });
+
+      // Touch & Pointer Swipe controls
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeActive = false;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+        swipeActive = true;
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!swipeActive || gameState !== 'PLAYING') return;
+        const dx = e.clientX - swipeStartX;
+        const dy = e.clientY - swipeStartY;
+        if (Math.abs(dx) > 26 || Math.abs(dy) > 26) {
+          swipeActive = false;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            switchLane(dx > 0 ? 1 : -1);
+          } else {
+            if (dy < 0) triggerJump();
+            else triggerSlide();
+          }
+        }
+      });
+
+      canvas.addEventListener('pointerup', () => { swipeActive = false; });
+      canvas.addEventListener('pointercancel', () => { swipeActive = false; });
+
+      // =========================================================================
+      // 8. SPAWNER & COLLISION
+      // =========================================================================
+      function spawnWave() {
+        const z = -95;
+        const pattern = Math.random();
+        const blockedLanes = new Set();
+
+        if (pattern < 0.35) {
+          // 1 or 2 trains (never all 3)
+          const t1 = Math.floor(Math.random() * 3);
+          blockedLanes.add(t1);
+          spawnTrain(t1, z, Math.random() < 0.45);
+          if (Math.random() < 0.4) {
+            const t2 = (t1 + 1 + Math.floor(Math.random() * 2)) % 3;
+            blockedLanes.add(t2);
+            spawnTrain(t2, z - 4, false);
+          }
+        } else if (pattern < 0.7) {
+          // Barriers & high signs
+          const l1 = Math.floor(Math.random() * 3);
+          if (Math.random() < 0.5) {
+            spawnBarrier(l1, z);
+            spawnCoinRow(l1, z + 2, 4, 0.9, true);
+          } else {
+            spawnSignboard(l1, z);
+            spawnCoinRow(l1, z + 2, 4, 0.7, false);
+          }
+        } else {
+          // Mixed barrier + train
+          const lTrain = Math.floor(Math.random() * 3);
+          const lBar = (lTrain + 1) % 3;
+          spawnTrain(lTrain, z, false);
+          spawnBarrier(lBar, z);
+          blockedLanes.add(lTrain);
+        }
+
+        // Open lane coins or powerup
+        const openLanes = [0, 1, 2].filter(l => !blockedLanes.has(l));
+        if (openLanes.length > 0) {
+          const cLane = openLanes[Math.floor(Math.random() * openLanes.length)];
+          if (Math.random() < 0.22) {
+            spawnPowerup(cLane, z + 4);
+          } else {
+            spawnCoinRow(cLane, z + 4, 5, 0.85, false);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 9. UI REFERENCES & FLOW HANDLERS
+      // =========================================================================
+      const loadingOverlay = document.getElementById('loading-overlay');
+      const homeScreen = document.getElementById('home-screen');
+      const hudOverlay = document.getElementById('hud-overlay');
+      const controlHint = document.getElementById('control-hint');
+      const charactersModal = document.getElementById('characters-modal');
+      const settingsModal = document.getElementById('settings-modal');
+      const pauseModal = document.getElementById('pause-modal');
+      const gameoverModal = document.getElementById('gameover-modal');
+
+      function updateUIStats() {
+        document.getElementById('home-highscore').textContent = saveData.highScore.toLocaleString();
+        document.getElementById('home-coins').textContent = saveData.coins.toLocaleString();
+        document.getElementById('chars-coin-bank').textContent = saveData.coins.toLocaleString();
+        const activeChar = CHARACTERS.find(c => c.id === saveData.selectedCharacter) || CHARACTERS[0];
+        document.getElementById('home-active-char').textContent = activeChar.name;
+
+        const iconName = saveData.soundEnabled ? 'volume_up' : 'volume_off';
+        document.getElementById('home-sound-icon').textContent = iconName;
+        document.getElementById('hud-sound-icon').textContent = iconName;
+
+        // Sync settings switches
+        const sfxBtn = document.getElementById('toggle-sfx');
+        sfxBtn.setAttribute('aria-checked', String(saveData.soundEnabled));
+        sfxBtn.className = 'relative inline-flex h-7 w-12 items-center rounded-full transition-colors duration-state-change ' + (saveData.soundEnabled ? 'bg-light-primary' : 'bg-light-outline');
+        sfxBtn.firstElementChild.className = 'inline-block h-5 w-5 rounded-full bg-light-on-primary transition-transform duration-state-change ' + (saveData.soundEnabled ? 'translate-x-6' : 'translate-x-1');
+
+        const hintsBtn = document.getElementById('toggle-hints');
+        hintsBtn.setAttribute('aria-checked', String(saveData.hintsEnabled));
+        hintsBtn.className = 'relative inline-flex h-7 w-12 items-center rounded-full transition-colors duration-state-change ' + (saveData.hintsEnabled ? 'bg-light-primary' : 'bg-light-outline');
+        hintsBtn.firstElementChild.className = 'inline-block h-5 w-5 rounded-full bg-light-on-primary transition-transform duration-state-change ' + (saveData.hintsEnabled ? 'translate-x-6' : 'translate-x-1');
+      }
+
+      function renderCharactersGrid() {
+        const grid = document.getElementById('characters-grid');
+        grid.innerHTML = '';
+        CHARACTERS.forEach((char) => {
+          const unlocked = saveData.unlockedCharacters.includes(char.id);
+          const selected = saveData.selectedCharacter === char.id;
+          const canAfford = saveData.coins >= char.cost;
+
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col justify-between gap-gutter-sm border-2 ' + (selected ? 'border-light-primary' : 'border-light-outline-variant');
+
+          const badgeText = selected ? 'Active' : (unlocked ? 'Owned' : char.cost + ' Coins');
+          const badgeClass = selected ? 'bg-light-primary text-light-on-primary' : (unlocked ? 'bg-light-surface-container-highest text-light-on-surface' : 'bg-gold text-on-gold');
+
+          card.innerHTML = `
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">${char.name}</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${char.role}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full font-body text-label-sm ${badgeClass}" data-design-text-token="label-sm">${badgeText}</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${char.desc}</p>
+            <footer class="pt-gutter-xs"></footer>
+          `;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          if (selected) {
+            btn.className = 'w-full py-2.5 px-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg';
+            btn.innerHTML = '<span data-design-text-token="label-lg">Selected</span>';
+          } else if (unlocked) {
+            btn.className = 'w-full py-2.5 px-gutter-md rounded-full bg-light-surface-container-highest text-light-on-surface font-body text-label-lg hover:bg-light-primary hover:text-light-on-primary';
+            btn.innerHTML = '<span data-design-text-token="label-lg">Select Runner</span>';
+            btn.addEventListener('click', () => {
+              SFX.click();
+              saveData.selectedCharacter = char.id;
+              persistSave();
+              rebuildPlayerCharacter();
+              updateUIStats();
+              renderCharactersGrid();
+            });
+          } else {
+            btn.disabled = !canAfford;
+            btn.className = canAfford
+              ? 'w-full py-2.5 px-gutter-md rounded-full bg-gold text-on-gold border-b-4 border-warning font-body text-label-lg hover:brightness-105'
+              : 'w-full py-2.5 px-gutter-md rounded-full bg-light-surface-variant text-light-on-surface-variant opacity-60 cursor-not-allowed font-body text-label-lg';
+            btn.innerHTML = `<span data-design-text-token="label-lg">Unlock ${char.cost}</span>`;
+            if (canAfford) {
+              btn.addEventListener('click', () => {
+                SFX.powerup();
+                saveData.coins -= char.cost;
+                saveData.unlockedCharacters.push(char.id);
+                saveData.selectedCharacter = char.id;
+                persistSave();
+                rebuildPlayerCharacter();
+                updateUIStats();
+                renderCharactersGrid();
+              });
+            }
+          }
+          card.querySelector('footer').appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+
+      function startRun() {
+        SFX.click();
+        clearEntities();
+        currentLane = 1;
+        targetX = LANE_X[1];
+        playerRig.root.position.set(0, 0, 0);
+        playerRig.bodyGroup.rotation.set(0, 0, 0);
+        playerRig.bodyGroup.scale.set(1, 1, 1);
+        playerY = 0;
+        velocityY = 0;
+        isJumping = false;
+        isSliding = false;
+        slideTimer = 0;
+        runTime = 0;
+        speed = 19;
+        score = 0;
+        runCoins = 0;
+        coinCombo = 0;
+        spawnCooldown = 0.6;
+        activeEffects.magnet = 0;
+        activeEffects.jetpack = 0;
+        activeEffects.sneakers = 0;
+        activeEffects.multiplier = 0;
+        inspectorRig.root.position.set(0, 0, 4.4);
+
+        homeScreen.classList.add('hidden');
+        pauseModal.classList.add('hidden');
+        gameoverModal.classList.add('hidden');
+        charactersModal.classList.add('hidden');
+        settingsModal.classList.add('hidden');
+        hudOverlay.classList.remove('hidden');
+
+        if (saveData.hintsEnabled) {
+          controlHint.classList.remove('hidden');
+          setTimeout(() => controlHint.classList.add('hidden'), 3500);
+        }
+
+        gameState = 'PLAYING';
+      }
+
+      function pauseGame() {
+        if (gameState !== 'PLAYING') return;
+        SFX.click();
+        gameState = 'PAUSED';
+        pauseModal.classList.remove('hidden');
+      }
+
+      function resumeGame() {
+        if (gameState !== 'PAUSED') return;
+        SFX.click();
+        pauseModal.classList.add('hidden');
+        gameState = 'PLAYING';
+      }
+
+      function goHome() {
+        SFX.click();
+        clearEntities();
+        playerRig.root.position.set(0, 0, 0);
+        playerRig.bodyGroup.rotation.set(0, 0, 0);
+        playerRig.bodyGroup.scale.set(1, 1, 1);
+        playerRig.flameL.visible = false;
+        playerRig.flameR.visible = false;
+        inspectorRig.root.position.set(0, 0, 4.4);
+
+        hudOverlay.classList.add('hidden');
+        pauseModal.classList.add('hidden');
+        gameoverModal.classList.add('hidden');
+        homeScreen.classList.remove('hidden');
+        gameState = 'HOME';
+        updateUIStats();
+      }
+
+      function triggerGameOver() {
+        SFX.crash();
+        gameState = 'GAMEOVER';
+        hudOverlay.classList.add('hidden');
+
+        const finalScore = Math.floor(score);
+        const isRecord = finalScore > saveData.highScore;
+        if (isRecord) saveData.highScore = finalScore;
+        saveData.coins += runCoins;
+        persistSave();
+        updateUIStats();
+
+        document.getElementById('gameover-score').textContent = finalScore.toLocaleString();
+        document.getElementById('gameover-coins').textContent = '+' + runCoins.toLocaleString();
+        document.getElementById('gameover-highscore').textContent = saveData.highScore.toLocaleString();
+        document.getElementById('gameover-record-badge').classList.toggle('hidden', !isRecord);
+        gameoverModal.classList.remove('hidden');
+      }
+
+      // Button Bindings
+      document.getElementById('home-play-btn').addEventListener('click', startRun);
+      document.getElementById('home-chars-btn').addEventListener('click', () => {
+        SFX.click();
+        renderCharactersGrid();
+        charactersModal.classList.remove('hidden');
+      });
+      document.getElementById('chars-close-btn').addEventListener('click', () => {
+        SFX.click();
+        charactersModal.classList.add('hidden');
+      });
+      document.getElementById('home-settings-btn').addEventListener('click', () => {
+        SFX.click();
+        settingsModal.classList.remove('hidden');
+      });
+      document.getElementById('home-settings-btn-2').addEventListener('click', () => {
+        SFX.click();
+        settingsModal.classList.remove('hidden');
+      });
+      document.getElementById('settings-close-btn').addEventListener('click', () => {
+        SFX.click();
+        settingsModal.classList.add('hidden');
+      });
+      document.getElementById('settings-done-btn').addEventListener('click', () => {
+        SFX.click();
+        settingsModal.classList.add('hidden');
+      });
+      document.getElementById('settings-reset-btn').addEventListener('click', () => {
+        SFX.click();
+        saveData.highScore = 0;
+        persistSave();
+        updateUIStats();
+      });
+
+      function toggleSound() {
+        saveData.soundEnabled = !saveData.soundEnabled;
+        persistSave();
+        updateUIStats();
+        if (saveData.soundEnabled) SFX.click();
+      }
+      document.getElementById('home-sound-btn').addEventListener('click', toggleSound);
+      document.getElementById('hud-sound-btn').addEventListener('click', toggleSound);
+      document.getElementById('toggle-sfx').addEventListener('click', toggleSound);
+      document.getElementById('toggle-hints').addEventListener('click', () => {
+        SFX.click();
+        saveData.hintsEnabled = !saveData.hintsEnabled;
+        persistSave();
+        updateUIStats();
+      });
+
+      document.getElementById('hud-pause-btn').addEventListener('click', pauseGame);
+      document.getElementById('pause-resume-btn').addEventListener('click', resumeGame);
+      document.getElementById('pause-restart-btn').addEventListener('click', startRun);
+      document.getElementById('pause-settings-btn').addEventListener('click', () => {
+        SFX.click();
+        settingsModal.classList.remove('hidden');
+      });
+      document.getElementById('pause-home-btn').addEventListener('click', goHome);
+      document.getElementById('gameover-retry-btn').addEventListener('click', startRun);
+      document.getElementById('gameover-home-btn').addEventListener('click', goHome);
+
+      updateUIStats();
+
+      // =========================================================================
+      // 10. ANIMATION & PHYSICS LOOP
+      // =========================================================================
+      let lastTime = performance.now();
+
+      function updateHUD() {
+        document.getElementById('hud-score').textContent = String(Math.floor(score)).padStart(6, '0');
+        document.getElementById('hud-coins').textContent = runCoins.toLocaleString();
+        document.getElementById('hud-multiplier').textContent = activeEffects.multiplier > 0 ? 'x2' : 'x1';
+
+        const container = document.getElementById('hud-powerups');
+        container.innerHTML = '';
+        const defs = [
+          { key: 'magnet', label: 'Magnet', color: 'bg-light-error text-light-on-error' },
+          { key: 'jetpack', label: 'Jetpack', color: 'bg-light-tertiary-container text-light-on-tertiary-container' },
+          { key: 'sneakers', label: 'Sneakers', color: 'bg-success text-on-success' },
+          { key: 'multiplier', label: '2x Score', color: 'bg-gold text-on-gold' }
+        ];
+        defs.forEach(d => {
+          if (activeEffects[d.key] > 0) {
+            const pill = document.createElement('div');
+            pill.className = `px-2.5 py-1 rounded-full font-mono text-label-sm tabular-nums ${d.color}`;
+            pill.textContent = `${d.label} ${Math.ceil(activeEffects[d.key])}s`;
+            container.appendChild(pill);
+          }
+        });
+      }
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (gameState === 'HOME') {
+          // Idle showcase animation on the tracks
+          const t = now * 0.002;
+          playerRig.root.position.y = Math.abs(Math.sin(t * 2)) * 0.12;
+          playerRig.armL.rotation.x = Math.sin(t * 3) * 0.4;
+          playerRig.armR.rotation.x = -Math.sin(t * 3) * 0.4;
+          playerRig.legL.rotation.x = -Math.sin(t * 3) * 0.35;
+          playerRig.legR.rotation.x = Math.sin(t * 3) * 0.35;
+          camera.position.lerp(new THREE.Vector3(Math.sin(t * 0.4) * 1.4, 4.0, 6.8), 0.06);
+          camera.lookAt(0, 1.5, -2);
+        } else if (gameState === 'PLAYING') {
+          runTime += dt;
+          speed = Math.min(40, 19 + runTime * 0.38);
+
+          // Power-up timers
+          for (const k of Object.keys(activeEffects)) {
+            if (activeEffects[k] > 0) activeEffects[k] = Math.max(0, activeEffects[k] - dt);
+          }
+
+          // Score accumulation
+          const mult = activeEffects.multiplier > 0 ? 2 : 1;
+          score += speed * dt * 1.5 * mult;
+
+          // Scroll track segments
+          for (const seg of trackSegments) {
+            seg.position.z += speed * dt;
+            if (seg.position.z > TRACK_LENGTH) {
+              seg.position.z -= TRACK_LENGTH * TRACK_COUNT;
+            }
+          }
+
+          // Horizontal lane smoothing + lean
+          const prevX = playerRig.root.position.x;
+          playerRig.root.position.x += (targetX - prevX) * Math.min(1, dt * 16);
+          const lean = (targetX - playerRig.root.position.x) * -0.14;
+          playerRig.bodyGroup.rotation.z = lean;
+
+          // Vertical physics (Jetpack vs Jump/Gravity)
+          if (activeEffects.jetpack > 0) {
+            playerY += (6.0 - playerY) * Math.min(1, dt * 6);
+            velocityY = 0;
+            isJumping = false;
+            playerRig.flameL.visible = true;
+            playerRig.flameR.visible = true;
+            playerRig.bodyGroup.rotation.x = 0.25;
+          } else {
+            playerRig.flameL.visible = false;
+            playerRig.flameR.visible = false;
+            if (isJumping || playerY > 0) {
+              playerY += velocityY * dt;
+              velocityY -= 42 * dt;
+              if (playerY <= 0) {
+                playerY = 0;
+                velocityY = 0;
+                isJumping = false;
+                playerRig.bodyGroup.rotation.x = 0;
+                playerRig.bodyGroup.rotation.y = 0;
+              } else {
+                const charCfg = CHARACTERS.find(c => c.id === saveData.selectedCharacter) || CHARACTERS[0];
+                if (charCfg.jumpStyle === 'spin') playerRig.bodyGroup.rotation.y += dt * 10;
+                else playerRig.bodyGroup.rotation.x -= dt * 8;
+              }
+            } else {
+              playerRig.bodyGroup.rotation.x = 0;
+              playerRig.bodyGroup.rotation.y = 0;
+            }
+          }
+          playerRig.root.position.y = playerY;
+
+          // Slide squash
+          if (isSliding) {
+            slideTimer -= dt;
+            playerRig.bodyGroup.scale.set(1.1, 0.45, 1.1);
+            if (slideTimer <= 0) {
+              isSliding = false;
+              playerRig.bodyGroup.scale.set(1, 1, 1);
+            }
+          } else {
+            playerRig.bodyGroup.scale.set(1, 1, 1);
+          }
+
+          // Running limb animation
+          const stride = runTime * speed * 0.65;
+          if (!isJumping && activeEffects.jetpack <= 0) {
+            playerRig.armL.rotation.x = Math.sin(stride) * 0.9;
+            playerRig.armR.rotation.x = -Math.sin(stride) * 0.9;
+            playerRig.legL.rotation.x = -Math.sin(stride) * 0.9;
+            playerRig.legR.rotation.x = Math.sin(stride) * 0.9;
+          }
+
+          // Inspector chase animation
+          inspectorRig.root.position.x += (playerRig.root.position.x - inspectorRig.root.position.x) * Math.min(1, dt * 6);
+          inspectorRig.root.position.z = 4.2 + Math.sin(runTime * 2) * 0.4;
+          inspectorRig.armL.rotation.x = Math.sin(stride) * 0.85;
+          inspectorRig.armR.rotation.x = -Math.sin(stride) * 0.85;
+          inspectorRig.legL.rotation.x = -Math.sin(stride) * 0.85;
+          inspectorRig.legR.rotation.x = Math.sin(stride) * 0.85;
+
+          // Camera follow
+          camera.position.lerp(new THREE.Vector3(playerRig.root.position.x * 0.55, 5.2 + playerY * 0.65, 8.6), 0.12);
+          camera.lookAt(playerRig.root.position.x * 0.35, 1.8 + playerY * 0.6, -12);
+
+          // Spawn waves
+          spawnCooldown -= dt;
+          if (spawnCooldown <= 0) {
+            spawnWave();
+            spawnCooldown = Math.max(0.55, 1.25 - (speed - 19) * 0.025);
+          }
+
+          // Update obstacles & check collisions
+          const playerMinY = playerY;
+          const playerMaxY = playerY + (isSliding ? 0.95 : 2.1);
+
+          for (let i = activeObstacles.length - 1; i >= 0; i--) {
+            const obs = activeObstacles[i];
+            obs.mesh.position.z += (speed + obs.speedOffset) * dt;
+
+            const dz = Math.abs(obs.mesh.position.z - playerRig.root.position.z);
+            const dx = Math.abs(obs.mesh.position.x - playerRig.root.position.x);
+
+            if (dx < 1.05 && dz < obs.halfDepth + 0.38) {
+              if (playerMaxY > obs.minY && playerMinY < obs.maxY) {
+                triggerGameOver();
+                break;
+              }
+            }
+
+            if (obs.mesh.position.z > 18) {
+              scene.remove(obs.mesh);
+              activeObstacles.splice(i, 1);
+            }
+          }
+
+          // Update coins & magnet pull
+          for (let i = activeCoins.length - 1; i >= 0; i--) {
+            const c = activeCoins[i];
+            c.mesh.position.z += speed * dt;
+            c.mesh.rotation.y += dt * 4;
+
+            if (activeEffects.magnet > 0) {
+              const dist = c.mesh.position.distanceTo(new THREE.Vector3(playerRig.root.position.x, playerY + 1, 0));
+              if (dist < 14) {
+                c.mesh.position.lerp(new THREE.Vector3(playerRig.root.position.x, playerY + 1, 0), Math.min(1, dt * 12));
+              }
+            }
+
+            const dx = Math.abs(c.mesh.position.x - playerRig.root.position.x);
+            const dy = Math.abs(c.mesh.position.y - (playerY + 1.0));
+            const dz = Math.abs(c.mesh.position.z - playerRig.root.position.z);
+
+            if (dx < 1.2 && dy < 1.4 && dz < 1.2) {
+              runCoins += mult;
+              score += 15 * mult;
+              coinCombo++;
+              SFX.coin(coinCombo);
+              scene.remove(c.mesh);
+              activeCoins.splice(i, 1);
+              continue;
+            }
+
+            if (c.mesh.position.z > 14) {
+              scene.remove(c.mesh);
+              activeCoins.splice(i, 1);
+            }
+          }
+
+          // Update powerups
+          for (let i = activePowerups.length - 1; i >= 0; i--) {
+            const p = activePowerups[i];
+            p.mesh.position.z += speed * dt;
+            p.mesh.rotation.y += dt * 3;
+            p.mesh.position.y = 1.25 + Math.sin(runTime * 5) * 0.2;
+
+            const dx = Math.abs(p.mesh.position.x - playerRig.root.position.x);
+            const dy = Math.abs(p.mesh.position.y - (playerY + 1.0));
+            const dz = Math.abs(p.mesh.position.z - playerRig.root.position.z);
+
+            if (dx < 1.3 && dy < 1.5 && dz < 1.3) {
+              activeEffects[p.type] = p.duration;
+              if (p.type === 'jetpack') {
+                spawnCoinRow(currentLane, -22, 10, 6.0, false);
+              }
+              SFX.powerup();
+              scene.remove(p.mesh);
+              activePowerups.splice(i, 1);
+              continue;
+            }
+
+            if (p.mesh.position.z > 14) {
+              scene.remove(p.mesh);
+              activePowerups.splice(i, 1);
+            }
+          }
+
+          updateHUD();
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // Responsive Resize
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Hide loading overlay & start loop
+      loadingOverlay.classList.add('hidden');
+      requestAnimationFrame(animate);
+    })();
+  </script>
+
+
+</body></html>

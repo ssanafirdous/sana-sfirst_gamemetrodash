@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gameplay — Metro Dash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a20e3bcdee8259cc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FFB800',
+        'on-gold': '#2A1800',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#004BD3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D63FF',
+        'light-on-primary-container': '#F6F5FF',
+        'light-secondary': '#455BA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9EB3FF',
+        'light-on-secondary-container': '#2C4387',
+        'light-tertiary': '#9F3300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C94300',
+        'light-on-tertiary-container': '#FFF4F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E6',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FF',
+        'light-surface-container': '#EDEDFA',
+        'light-surface-container-high': '#E7E7F4',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F5',
+        'light-on-surface-variant': '#434656',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C5D8',
+        'light-inverse-surface': '#2E303A',
+        'light-inverse-on-surface': '#EFF0FD',
+        'light-inverse-primary': '#B5C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00297B',
+        'dark-primary-container': '#1D63FF',
+        'dark-on-primary-container': '#F6F5FF',
+        'dark-secondary': '#B5C4FF',
+        'dark-on-secondary': '#102B6F',
+        'dark-secondary-container': '#2E4589',
+        'dark-on-secondary-container': '#A1B6FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#C94300',
+        'dark-on-tertiary-container': '#FFF4F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131C',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131C',
+        'dark-surface-dim': '#11131C',
+        'dark-surface-bright': '#373943',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434656',
+        'dark-on-surface-variant': '#C3C5D8',
+        'dark-outline': '#8D90A2',
+        'dark-outline-variant': '#434656',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E303A',
+        'dark-inverse-primary': '#0051E1',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Ceviche One"', 'sans-serif'],
+        'headline': ['"Ceviche One"', 'sans-serif'],
+        'title': ['"Truculenta"', 'sans-serif'],
+        'body': ['"Truculenta"', 'sans-serif'],
+        'label': ['"Truculenta"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-hud': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Ceviche+One&amp;family=Source+Code+Pro:wght@700&amp;family=Truculenta:opsz,wght@12..72,500;12..72,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #game-canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body class="bg-dark-surface text-light-on-surface font-body relative min-h-screen w-full overflow-hidden">
+
+  <div id="canvas-container" class="fixed inset-0 z-0 w-full min-h-screen">
+    <canvas id="game-canvas" aria-label="Metro Dash live 3D gameplay"></canvas>
+  </div>
+
+  <!-- In-Game HUD -->
+  <header class="fixed inset-x-0 top-0 z-20 p-gutter-md md:p-gutter-lg pointer-events-none">
+    <div class="max-w-5xl mx-auto flex items-start justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-sm pointer-events-auto">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-dark-surface-container/90 text-dark-on-surface border-2 border-dark-outline-variant">
+            <span class="font-mono text-mono-hud tabular-nums" id="hud-score" data-design-text-token="mono-hud">000000</span>
+            <span id="hud-multiplier" class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">x1</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-gold text-on-gold border-b-4 border-warning">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <span class="font-mono text-mono-hud tabular-nums" id="hud-coins" data-design-text-token="mono-hud">0</span>
+          </div>
+        </div>
+        <div id="hud-powerups" class="flex flex-wrap items-center gap-gutter-xs"></div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm pointer-events-auto">
+        <button id="hud-pause-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause game" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container active:scale-95">
+          <span class="material-symbols-outlined text-title-lg">pause</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pause Overlay -->
+  <section id="pause-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-dark-scrim/70 p-gutter-md" aria-modal="true" role="dialog" aria-labelledby="pause-title">
+    <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md text-center">
+      <h2 id="pause-title" class="font-headline text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">PAUSED</h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="pause-resume-btn" type="button" class="w-full py-3 px-gutter-lg rounded-full bg-light-primary text-light-on-primary border-b-4 border-light-secondary font-body text-label-lg"><span data-design-text-token="label-lg">Resume</span></button>
+        <button id="pause-restart-btn" type="button" class="w-full py-3 px-gutter-lg rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg"><span data-design-text-token="label-lg">Restart</span></button>
+        <a href="../metro-dash/MetroDash.html" class="w-full py-3 px-gutter-lg rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg inline-block"><span data-design-text-token="label-lg">Home</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Over Overlay -->
+  <section id="gameover-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-dark-scrim/75 p-gutter-md" aria-modal="true" role="dialog" aria-labelledby="gameover-title">
+    <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md text-center">
+      <h2 id="gameover-title" class="font-headline text-display-lg-mobile text-light-error" data-design-text-token="display-lg-mobile">GAME OVER</h2>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+          <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Final Score</span>
+          <span id="go-score" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">0</span>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+          <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Coins</span>
+          <span id="go-coins" class="font-mono text-headline-md text-light-tertiary tabular-nums" data-design-text-token="headline-md">+0</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="go-retry-btn" type="button" class="w-full py-3.5 px-gutter-lg rounded-full bg-light-primary text-light-on-primary border-b-4 border-light-secondary font-body text-label-lg"><span data-design-text-token="label-lg">Play Again</span></button>
+        <a href="../metro-dash/MetroDash.html" class="w-full py-3 px-gutter-lg rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg inline-block"><span data-design-text-token="label-lg">Home</span></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+      const STORAGE_KEY = 'metro_dash_save_v1';
+      let saveData = {
+        highScore: 0,
+        coins: 120,
+        selectedCharacter: 'dash',
+        soundEnabled: true,
+        upgrades: { jetpack: 1, magnet: 1, sneakers: 1, multiplier: 1 }
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          saveData = Object.assign({}, saveData, parsed);
+          saveData.upgrades = Object.assign({ jetpack: 1, magnet: 1, sneakers: 1, multiplier: 1 }, parsed.upgrades || {});
+        }
+      } catch (e) {}
+
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (e) {}
+      }
+
+      const CHAR_COLORS = {
+        dash: { primary: 0x1D63FF, accent: 0xFFB800 },
+        nova: { primary: 0xF56225, accent: 0x38BDF8 },
+        kicks: { primary: 0x16A34A, accent: 0xFFB800 },
+        volt: { primary: 0xDC2626, accent: 0xFACC15 }
+      };
+      const charCol = CHAR_COLORS[saveData.selectedCharacter] || CHAR_COLORS.dash;
+
+      const canvas = document.getElementById('game-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x7DD3FC);
+      scene.fog = new THREE.Fog(0x7DD3FC, 35, 110);
+
+      const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 150);
+      camera.position.set(0, 5.2, 8.6);
+      camera.lookAt(0, 1.8, -12);
+
+      scene.add(new THREE.HemisphereLight(0xFFFFFF, 0x334155, 0.9));
+      const dirLight = new THREE.DirectionalLight(0xFFFBEB, 1.0);
+      dirLight.position.set(12, 20, 10);
+      scene.add(dirLight);
+
+      const LANE_X = [-2.7, 0, 2.7];
+      const TRACK_LENGTH = 20;
+      const TRACK_COUNT = 7;
+      const segments = [];
+
+      const gravelMat = new THREE.MeshLambertMaterial({ color: 0x64748B });
+      const railMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.6, roughness: 0.3 });
+      const tieMat = new THREE.MeshLambertMaterial({ color: 0x78350F });
+
+      for (let i = 0; i < TRACK_COUNT; i++) {
+        const g = new THREE.Group();
+        g.position.z = 10 - i * TRACK_LENGTH;
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.2, TRACK_LENGTH), gravelMat);
+        bed.position.y = -0.1;
+        g.add(bed);
+        for (let l = 0; l < 3; l++) {
+          const rL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, TRACK_LENGTH), railMat);
+          rL.position.set(LANE_X[l] - 0.65, 0.07, 0);
+          g.add(rL);
+          const rR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, TRACK_LENGTH), railMat);
+          rR.position.set(LANE_X[l] + 0.65, 0.07, 0);
+          g.add(rR);
+          for (let t = -9; t < 10; t += 2) {
+            const tie = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.35), tieMat);
+            tie.position.set(LANE_X[l], 0.02, t);
+            g.add(tie);
+          }
+        }
+        scene.add(g);
+        segments.push(g);
+      }
+
+      // Runner
+      const player = new THREE.Group();
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.9, 0.45), new THREE.MeshLambertMaterial({ color: charCol.primary }));
+      torso.position.y = 1.25;
+      player.add(torso);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.55), new THREE.MeshLambertMaterial({ color: 0xF5C6A5 }));
+      head.position.y = 2.05;
+      player.add(head);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.62), new THREE.MeshLambertMaterial({ color: charCol.accent }));
+      cap.position.set(0, 2.35, -0.05);
+      player.add(cap);
+      scene.add(player);
+
+      let lane = 1, targetX = 0, playerY = 0, velY = 0, jumping = false, sliding = false, slideT = 0;
+      let paused = false, gameOver = false, score = 0, coins = 0, speed = 20, runTime = 0, spawnT = 0.5;
+      const obstacles = [], coinMeshes = [];
+      const coinGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.14, 16);
+      coinGeo.rotateX(Math.PI / 2);
+      const coinMat = new THREE.MeshStandardMaterial({ color: 0xFFB800, metalness: 0.7, roughness: 0.2 });
+
+      // Pre-populate initial coins & barrier so the first frame looks alive
+      for (let i = 0; i < 5; i++) {
+        const c = new THREE.Mesh(coinGeo, coinMat);
+        c.position.set(0, 0.85, -12 - i * 2.5);
+        scene.add(c);
+        coinMeshes.push(c);
+      }
+      const initTrain = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.9, 12), new THREE.MeshLambertMaterial({ color: 0xEF4444 }));
+      initTrain.position.set(LANE_X[2], 1.5, -36);
+      scene.add(initTrain);
+      obstacles.push({ mesh: initTrain, halfDepth: 6, minY: 0, maxY: 3.1 });
+
+      function moveLane(d) {
+        if (paused || gameOver) return;
+        lane = Math.max(0, Math.min(2, lane + d));
+        targetX = LANE_X[lane];
+      }
+      function jump() {
+        if (paused || gameOver || jumping) return;
+        jumping = true;
+        sliding = false;
+        velY = 14.5;
+      }
+      function slide() {
+        if (paused || gameOver) return;
+        if (jumping) velY = -22;
+        sliding = true;
+        slideT = 0.65;
+      }
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') moveLane(-1);
+        else if (e.key === 'ArrowRight' || e.key === 'd') moveLane(1);
+        else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') jump();
+        else if (e.key === 'ArrowDown' || e.key === 's') slide();
+      });
+
+      let sx = 0, sy = 0, swiping = false;
+      canvas.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; swiping = true; });
+      canvas.addEventListener('pointermove', e => {
+        if (!swiping) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 25 || Math.abs(dy) > 25) {
+          swiping = false;
+          if (Math.abs(dx) > Math.abs(dy)) moveLane(dx > 0 ? 1 : -1);
+          else if (dy < 0) jump();
+          else slide();
+        }
+      });
+      canvas.addEventListener('pointerup', () => { swiping = false; });
+
+      document.getElementById('hud-pause-btn').addEventListener('click', () => {
+        paused = true;
+        document.getElementById('pause-modal').classList.remove('hidden');
+      });
+      document.getElementById('pause-resume-btn').addEventListener('click', () => {
+        paused = false;
+        document.getElementById('pause-modal').classList.add('hidden');
+      });
+      document.getElementById('pause-restart-btn').addEventListener('click', () => window.location.reload());
+      document.getElementById('go-retry-btn').addEventListener('click', () => window.location.reload());
+
+      let last = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+
+        if (!paused && !gameOver) {
+          runTime += dt;
+          speed = Math.min(38, 20 + runTime * 0.35);
+          score += speed * dt * 1.5;
+
+          segments.forEach(s => {
+            s.position.z += speed * dt;
+            if (s.position.z > TRACK_LENGTH) s.position.z -= TRACK_LENGTH * TRACK_COUNT;
+          });
+
+          player.position.x += (targetX - player.position.x) * Math.min(1, dt * 15);
+          if (jumping || playerY > 0) {
+            playerY += velY * dt;
+            velY -= 42 * dt;
+            if (playerY <= 0) { playerY = 0; velY = 0; jumping = false; }
+          }
+          player.position.y = playerY;
+          if (sliding) {
+            slideT -= dt;
+            player.scale.set(1.1, 0.45, 1.1);
+            if (slideT <= 0) { sliding = false; player.scale.set(1, 1, 1); }
+          }
+
+          spawnT -= dt;
+          if (spawnT <= 0) {
+            spawnT = 0.9;
+            const l = Math.floor(Math.random() * 3);
+            const bar = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.7, 0.35), new THREE.MeshLambertMaterial({ color: 0xEF4444 }));
+            bar.position.set(LANE_X[l], 0.85, -80);
+            scene.add(bar);
+            obstacles.push({ mesh: bar, halfDepth: 0.4, minY: 0, maxY: 1.2 });
+
+            const cLane = (l + 1) % 3;
+            for (let i = 0; i < 4; i++) {
+              const c = new THREE.Mesh(coinGeo, coinMat);
+              c.position.set(LANE_X[cLane], 0.85, -80 - i * 2.2);
+              scene.add(c);
+              coinMeshes.push(c);
+            }
+          }
+
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            const o = obstacles[i];
+            o.mesh.position.z += speed * dt;
+            if (Math.abs(o.mesh.position.x - player.position.x) < 1.0 && Math.abs(o.mesh.position.z) < o.halfDepth + 0.35) {
+              if (playerY + (sliding ? 0.9 : 2.1) > o.minY && playerY < o.maxY) {
+                gameOver = true;
+                saveData.coins += coins;
+                if (Math.floor(score) > saveData.highScore) saveData.highScore = Math.floor(score);
+                persist();
+                document.getElementById('go-score').textContent = Math.floor(score).toLocaleString();
+                document.getElementById('go-coins').textContent = '+' + coins;
+                document.getElementById('gameover-modal').classList.remove('hidden');
+              }
+            }
+            if (o.mesh.position.z > 16) { scene.remove(o.mesh); obstacles.splice(i, 1); }
+          }
+
+          for (let i = coinMeshes.length - 1; i >= 0; i--) {
+            const c = coinMeshes[i];
+            c.position.z += speed * dt;
+            c.rotation.y += dt * 4;
+            if (Math.abs(c.position.x - player.position.x) < 1.2 && Math.abs(c.position.z) < 1.2) {
+              coins++;
+              score += 15;
+              scene.remove(c);
+              coinMeshes.splice(i, 1);
+            } else if (c.position.z > 14) {
+              scene.remove(c);
+              coinMeshes.splice(i, 1);
+            }
+          }
+
+          document.getElementById('hud-score').textContent = String(Math.floor(score)).padStart(6, '0');
+          document.getElementById('hud-coins').textContent = coins.toLocaleString();
+        }
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
+
+</body></html>

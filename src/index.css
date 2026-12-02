@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #FFB800;
+  --color-on-gold: #2A1800;
+  --color-success: #16A34A;
+  --color-on-success: #FFFFFF;
+  --color-warning: #D97706;
+  --color-on-warning: #2A2A2A;
+
+  --color-light-primary: #004BD3;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1D63FF;
+  --color-light-on-primary-container: #F6F5FF;
+  --color-light-secondary: #455BA0;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #9EB3FF;
+  --color-light-on-secondary-container: #2C4387;
+  --color-light-tertiary: #9F3300;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #C94300;
+  --color-light-on-tertiary-container: #FFF4F1;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FAF8FF;
+  --color-light-on-background: #191B24;
+  --color-light-surface: #FAF8FF;
+  --color-light-surface-dim: #D9D9E6;
+  --color-light-surface-bright: #FAF8FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F3FF;
+  --color-light-surface-container: #EDEDFA;
+  --color-light-surface-container-high: #E7E7F4;
+  --color-light-surface-container-highest: #E1E1EE;
+  --color-light-on-surface: #191B24;
+  --color-light-surface-variant: #DFE1F5;
+  --color-light-on-surface-variant: #434656;
+  --color-light-outline: #737687;
+  --color-light-outline-variant: #C3C5D8;
+  --color-light-inverse-surface: #2E303A;
+  --color-light-inverse-on-surface: #EFF0FD;
+  --color-light-inverse-primary: #B5C4FF;
+  --color-light-shadow: #000000;
+  --color-light-scrim: #000000;
+
+  --color-dark-primary: #B5C4FF;
+  --color-dark-on-primary: #00297B;
+  --color-dark-primary-container: #1D63FF;
+  --color-dark-on-primary-container: #F6F5FF;
+  --color-dark-secondary: #B5C4FF;
+  --color-dark-on-secondary: #102B6F;
+  --color-dark-secondary-container: #2E4589;
+  --color-dark-on-secondary-container: #A1B6FF;
+  --color-dark-tertiary: #FFB59B;
+  --color-dark-on-tertiary: #5C1A00;
+  --color-dark-tertiary-container: #C94300;
+  --color-dark-on-tertiary-container: #FFF4F1;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #11131C;
+  --color-dark-on-background: #E1E1EE;
+  --color-dark-surface: #11131C;
+  --color-dark-surface-dim: #11131C;
+  --color-dark-surface-bright: #373943;
+  --color-dark-surface-container-lowest: #0C0E16;
+  --color-dark-surface-container-low: #191B24;
+  --color-dark-surface-container: #1D1F28;
+  --color-dark-surface-container-high: #272A33;
+  --color-dark-surface-container-highest: #32343E;
+  --color-dark-on-surface: #E1E1EE;
+  --color-dark-surface-variant: #434656;
+  --color-dark-on-surface-variant: #C3C5D8;
+  --color-dark-outline: #8D90A2;
+  --color-dark-outline-variant: #434656;
+  --color-dark-inverse-surface: #E1E1EE;
+  --color-dark-inverse-on-surface: #2E303A;
+  --color-dark-inverse-primary: #0051E1;
+  --color-dark-shadow: #000000;
+  --color-dark-scrim: #000000;
+
+  --font-display: "Ceviche One", sans-serif;
+  --font-headline: "Ceviche One", sans-serif;
+  --font-title: "Truculenta", sans-serif;
+  --font-body: "Truculenta", sans-serif;
+  --font-label: "Truculenta", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 16px;
+
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    width: 100%;
+    font-family: var(--font-body);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.text-display-lg {
+  font-size: 56px;
+  line-height: 60px;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0.25px;
+  font-weight: 400;
+}
+
+.text-headline-lg {
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: 0.25px;
+  font-weight: 400;
+}
+
+.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-headline-md {
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 700;
+}
+
+.text-title-lg {
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 700;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 700;
+}
+
+.text-body-md {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+}
+
+.text-label-lg {
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  font-weight: 700;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-weight: 700;
+}
+
+.text-mono-hud {
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 700;
+}
+
+.game-canvas-surface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-screen-enter {
+  animation: screenEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-enter,
+  .animate-modal-enter {
+    animation: none;
+  }
+}

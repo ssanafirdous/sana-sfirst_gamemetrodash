@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Metro Dash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a20e3bcdee8259cc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FFB800',
+        'on-gold': '#2A1800',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#004BD3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D63FF',
+        'light-on-primary-container': '#F6F5FF',
+        'light-secondary': '#455BA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9EB3FF',
+        'light-on-secondary-container': '#2C4387',
+        'light-tertiary': '#9F3300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C94300',
+        'light-on-tertiary-container': '#FFF4F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E6',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FF',
+        'light-surface-container': '#EDEDFA',
+        'light-surface-container-high': '#E7E7F4',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F5',
+        'light-on-surface-variant': '#434656',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C5D8',
+        'light-inverse-surface': '#2E303A',
+        'light-inverse-on-surface': '#EFF0FD',
+        'light-inverse-primary': '#B5C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00297B',
+        'dark-primary-container': '#1D63FF',
+        'dark-on-primary-container': '#F6F5FF',
+        'dark-secondary': '#B5C4FF',
+        'dark-on-secondary': '#102B6F',
+        'dark-secondary-container': '#2E4589',
+        'dark-on-secondary-container': '#A1B6FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#C94300',
+        'dark-on-tertiary-container': '#FFF4F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131C',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131C',
+        'dark-surface-dim': '#11131C',
+        'dark-surface-bright': '#373943',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434656',
+        'dark-on-surface-variant': '#C3C5D8',
+        'dark-outline': '#8D90A2',
+        'dark-outline-variant': '#434656',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E303A',
+        'dark-inverse-primary': '#0051E1',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Ceviche One"', 'sans-serif'],
+        'headline': ['"Ceviche One"', 'sans-serif'],
+        'title': ['"Truculenta"', 'sans-serif'],
+        'body': ['"Truculenta"', 'sans-serif'],
+        'label': ['"Truculenta"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-hud': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Ceviche+One&amp;family=Source+Code+Pro:wght@700&amp;family=Truculenta:opsz,wght@12..72,500;12..72,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen w-full">
+
+  <div class="min-h-screen max-w-md mx-auto flex flex-col gap-gutter-md p-gutter-md pb-gutter-xl">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../metro-dash/MetroDash.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:scale-95">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface leading-none" data-design-text-token="headline-lg-mobile">Metro Shop</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Power-up upgrades &amp; coin packs</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-gold text-on-gold border-b-4 border-warning">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+        <span id="shop-coin-bank" class="font-mono text-mono-hud tabular-nums" data-design-text-token="mono-hud">120</span>
+      </div>
+    </header>
+
+    <!-- Feedback Toast (Purchase Confirmation / Insufficient Coins) -->
+    <div id="shop-toast" class="hidden rounded-lg p-gutter-sm px-gutter-md font-body text-label-lg flex items-center gap-gutter-sm" role="status">
+      <span id="shop-toast-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+      <span id="shop-toast-text" data-design-text-token="label-lg">Upgrade purchased!</span>
+    </div>
+
+    <!-- Coin Packages (In-Game Rewards, No Real Money) -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-body text-title-md text-light-on-surface-variant px-1" data-design-text-token="title-md">Coin Packages</h2>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border-2 border-gold p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-gold text-on-gold font-body text-label-sm mb-1" data-design-text-token="label-sm">FREE BONUS</span>
+            <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">+150 Coins</h3>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Daily station stash</p>
+          </div>
+          <button id="claim-daily-btn" type="button" class="w-full py-2 px-gutter-sm rounded-full bg-gold text-on-gold border-b-4 border-warning font-body text-label-lg hover:brightness-105">
+            <span data-design-text-token="label-lg">Claim Free</span>
+          </button>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm mb-1" data-design-text-token="label-sm">STARTER</span>
+            <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Headstart x3</h3>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Instant boost pack</p>
+          </div>
+          <button id="buy-headstart-btn" type="button" class="w-full py-2 px-gutter-sm rounded-full bg-light-primary text-light-on-primary border-b-4 border-light-secondary font-body text-label-lg hover:brightness-110">
+            <span data-design-text-token="label-lg">Buy 80</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Power-Up Upgrades -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-body text-title-md text-light-on-surface-variant px-1" data-design-text-token="title-md">Power-Up Upgrades</h2>
+      <div id="upgrades-list" class="flex flex-col gap-gutter-sm">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'metro_dash_save_v1';
+      let saveData = {
+        highScore: 0,
+        coins: 120,
+        unlockedCharacters: ['dash'],
+        selectedCharacter: 'dash',
+        soundEnabled: true,
+        musicEnabled: true,
+        hintsEnabled: true,
+        dailyClaimed: false,
+        headstarts: 0,
+        upgrades: { jetpack: 1, magnet: 1, sneakers: 1, multiplier: 1 }
+      };
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          saveData = Object.assign({}, saveData, parsed);
+          saveData.upgrades = Object.assign({ jetpack: 1, magnet: 1, sneakers: 1, multiplier: 1 }, parsed.upgrades || {});
+        }
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+        } catch (e) {}
+      }
+
+      const UPGRADE_ITEMS = [
+        {
+          id: 'jetpack',
+          name: 'Jetpack',
+          icon: 'rocket_launch',
+          desc: 'Fly high above trains collecting aerial coin trails.',
+          baseCost: 100
+        },
+        {
+          id: 'magnet',
+          name: 'Coin Magnet',
+          icon: 'attractions',
+          desc: 'Pull nearby coins from all three lanes automatically.',
+          baseCost: 90
+        },
+        {
+          id: 'sneakers',
+          name: 'Super Sneakers',
+          icon: 'sprint',
+          desc: 'Leap higher over tall trains and double barriers.',
+          baseCost: 80
+        },
+        {
+          id: 'multiplier',
+          name: 'Score Multiplier',
+          icon: 'bolt',
+          desc: 'Double your distance and coin points while active.',
+          baseCost: 120
+        }
+      ];
+
+      function showToast(message, isError) {
+        const toast = document.getElementById('shop-toast');
+        const icon = document.getElementById('shop-toast-icon');
+        const text = document.getElementById('shop-toast-text');
+        toast.className = 'rounded-lg p-gutter-sm px-gutter-md font-body text-label-lg flex items-center gap-gutter-sm ' +
+          (isError ? 'bg-light-error-container text-light-on-error-container' : 'bg-success text-on-success');
+        icon.textContent = isError ? 'error' : 'check_circle';
+        text.textContent = message;
+        toast.classList.remove('hidden');
+      }
+
+      function render() {
+        document.getElementById('shop-coin-bank').textContent = saveData.coins.toLocaleString();
+
+        const claimBtn = document.getElementById('claim-daily-btn');
+        if (saveData.dailyClaimed) {
+          claimBtn.disabled = true;
+          claimBtn.className = 'w-full py-2 px-gutter-sm rounded-full bg-light-surface-variant text-light-on-surface-variant cursor-not-allowed font-body text-label-lg';
+          claimBtn.innerHTML = '<span data-design-text-token="label-lg">Claimed</span>';
+        }
+
+        const list = document.getElementById('upgrades-list');
+        list.innerHTML = '';
+
+        UPGRADE_ITEMS.forEach(item => {
+          const level = saveData.upgrades[item.id] || 1;
+          const isMax = level >= 5;
+          const price = item.baseCost * level;
+
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md';
+
+          card.innerHTML = `
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-11 h-11 shrink-0 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">${item.icon}</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">${item.name}</h3>
+                  <span class="shrink-0 px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-label-sm" data-design-text-token="label-sm">Lv ${level}/5</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">${item.desc}</p>
+              </div>
+            </div>
+          `;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          if (isMax) {
+            btn.disabled = true;
+            btn.className = 'shrink-0 px-gutter-md py-2 rounded-full bg-light-surface-variant text-light-on-surface-variant font-body text-label-lg';
+            btn.innerHTML = '<span data-design-text-token="label-lg">Maxed</span>';
+          } else {
+            btn.className = 'shrink-0 px-gutter-md py-2 rounded-full bg-gold text-on-gold border-b-4 border-warning font-body text-label-lg hover:brightness-105';
+            btn.innerHTML = `<span data-design-text-token="label-lg">Buy ${price}</span>`;
+            btn.addEventListener('click', () => {
+              if (saveData.coins < price) {
+                showToast(`Need ${price - saveData.coins} more coins for ${item.name}!`, true);
+                return;
+              }
+              saveData.coins -= price;
+              saveData.upgrades[item.id] = level + 1;
+              persist();
+              showToast(`${item.name} upgraded to Level ${level + 1}!`, false);
+              render();
+            });
+          }
+
+          card.appendChild(btn);
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById('claim-daily-btn').addEventListener('click', () => {
+        if (saveData.dailyClaimed) return;
+        saveData.dailyClaimed = true;
+        saveData.coins += 150;
+        persist();
+        showToast('Claimed +150 bonus coins!', false);
+        render();
+      });
+
+      document.getElementById('buy-headstart-btn').addEventListener('click', () => {
+        if (saveData.coins < 80) {
+          showToast(`Need ${80 - saveData.coins} more coins for Headstart x3!`, true);
+          return;
+        }
+        saveData.coins -= 80;
+        saveData.headstarts = (saveData.headstarts || 0) + 3;
+        persist();
+        showToast('Purchased Headstart x3 pack!', false);
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Metro Dash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a20e3bcdee8259cc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FFB800',
+        'on-gold': '#2A1800',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#004BD3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D63FF',
+        'light-on-primary-container': '#F6F5FF',
+        'light-secondary': '#455BA0',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9EB3FF',
+        'light-on-secondary-container': '#2C4387',
+        'light-tertiary': '#9F3300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C94300',
+        'light-on-tertiary-container': '#FFF4F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E6',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FF',
+        'light-surface-container': '#EDEDFA',
+        'light-surface-container-high': '#E7E7F4',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F5',
+        'light-on-surface-variant': '#434656',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C5D8',
+        'light-inverse-surface': '#2E303A',
+        'light-inverse-on-surface': '#EFF0FD',
+        'light-inverse-primary': '#B5C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00297B',
+        'dark-primary-container': '#1D63FF',
+        'dark-on-primary-container': '#F6F5FF',
+        'dark-secondary': '#B5C4FF',
+        'dark-on-secondary': '#102B6F',
+        'dark-secondary-container': '#2E4589',
+        'dark-on-secondary-container': '#A1B6FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#C94300',
+        'dark-on-tertiary-container': '#FFF4F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131C',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131C',
+        'dark-surface-dim': '#11131C',
+        'dark-surface-bright': '#373943',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434656',
+        'dark-on-surface-variant': '#C3C5D8',
+        'dark-outline': '#8D90A2',
+        'dark-outline-variant': '#434656',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E303A',
+        'dark-inverse-primary': '#0051E1',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Ceviche One"', 'sans-serif'],
+        'headline': ['"Ceviche One"', 'sans-serif'],
+        'title': ['"Truculenta"', 'sans-serif'],
+        'body': ['"Truculenta"', 'sans-serif'],
+        'label': ['"Truculenta"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-hud': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Ceviche+One&amp;family=Source+Code+Pro:wght@700&amp;family=Truculenta:opsz,wght@12..72,500;12..72,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen w-full">
+
+  <div class="min-h-screen max-w-md mx-auto flex flex-col gap-gutter-lg p-gutter-md">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../metro-dash/MetroDash.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Metro Dash" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant transition-transform duration-state-change ease-state-change hover:bg-light-surface-container active:scale-95">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface leading-none" data-design-text-token="headline-lg-mobile">Settings</h1>
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Audio, controls &amp; saved data</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Audio & Feedback Section -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-body text-title-md text-light-on-surface-variant px-1" data-design-text-token="title-md">Audio &amp; Feedback</h2>
+
+      <div class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-light-surface-container-low cursor-pointer">
+          <div>
+            <span data-design-text-token="title-md" class="block font-body text-title-md text-light-on-surface">Sound Effects</span>
+            <span data-design-text-token="label-sm" class="block font-body text-label-sm text-light-on-surface-variant">Coin chimes, jumps, and train horns</span>
+          </div>
+          <button id="toggle-sfx" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-light-surface-container-low cursor-pointer">
+          <div>
+            <span data-design-text-token="title-md" class="block font-body text-title-md text-light-on-surface">Background Music</span>
+            <span data-design-text-token="label-sm" class="block font-body text-label-sm text-light-on-surface-variant">Upbeat arcade synth track</span>
+          </div>
+          <button id="toggle-music" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-light-surface-container-low cursor-pointer">
+          <div>
+            <span data-design-text-token="title-md" class="block font-body text-title-md text-light-on-surface">Vibration</span>
+            <span data-design-text-token="label-sm" class="block font-body text-label-sm text-light-on-surface-variant">Haptic feedback on collisions</span>
+          </div>
+          <button id="toggle-vibration" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+          </button>
+        </label>
+
+        <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-light-surface-container-low cursor-pointer">
+          <div>
+            <span data-design-text-token="title-md" class="block font-body text-title-md text-light-on-surface">Control Hints</span>
+            <span data-design-text-token="label-sm" class="block font-body text-label-sm text-light-on-surface-variant">Show swipe guide at run start</span>
+          </div>
+          <button id="toggle-hints" type="button" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+          </button>
+        </label>
+      </div>
+    </section>
+
+    <!-- Language & Graphics Quality -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-body text-title-md text-light-on-surface-variant px-1" data-design-text-token="title-md">Preferences</h2>
+      <div class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <label for="select-language" class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Language</label>
+          <select id="select-language" class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md py-1.5 px-3">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <label for="select-graphics" class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Graphics Quality</label>
+          <select id="select-graphics" class="rounded-md border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md py-1.5 px-3">
+            <option value="high">High (60 FPS)</option>
+            <option value="balanced">Balanced</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Guide -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-body text-title-md text-light-on-surface-variant px-1" data-design-text-token="title-md">Controls</h2>
+      <div class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md grid grid-cols-2 gap-gutter-sm">
+        <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+          <span class="font-body text-label-sm text-light-primary block" data-design-text-token="label-sm">Swipe Left / Right</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Switch Lanes (A / D)</span>
+        </div>
+        <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+          <span class="font-body text-label-sm text-light-primary block" data-design-text-token="label-sm">Swipe Up</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Jump (W / Space)</span>
+        </div>
+        <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+          <span class="font-body text-label-sm text-light-primary block" data-design-text-token="label-sm">Swipe Down</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Slide (S / Down)</span>
+        </div>
+        <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+          <span class="font-body text-label-sm text-light-primary block" data-design-text-token="label-sm">Pause</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Esc or P Key</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data & Progress -->
+    <section class="flex flex-col gap-gutter-sm mt-auto pb-gutter-md">
+      <div class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <span class="font-body text-title-md text-light-on-surface block" data-design-text-token="title-md">Saved High Score</span>
+            <span id="saved-best" class="font-mono text-mono-hud text-light-primary tabular-nums" data-design-text-token="mono-hud">0</span>
+          </div>
+          <button id="reset-score-btn" type="button" class="px-gutter-md py-2 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-lg hover:brightness-95">
+            <span data-design-text-token="label-lg">Reset Progress</span>
+          </button>
+        </div>
+        <div id="reset-confirm-row" class="hidden flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <span class="font-body text-label-sm text-light-error" data-design-text-token="label-sm">Erase high score &amp; coins?</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="reset-cancel-btn" type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface font-body text-label-sm"><span data-design-text-token="label-sm">Cancel</span></button>
+            <button id="reset-confirm-btn" type="button" class="px-3 py-1.5 rounded-full bg-light-error text-light-on-error font-body text-label-sm"><span data-design-text-token="label-sm">Confirm</span></button>
+          </div>
+        </div>
+      </div>
+
+      <a href="../metro-dash/MetroDash.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center py-3.5 px-gutter-lg rounded-full bg-light-primary text-light-on-primary border-b-4 border-light-secondary font-body text-label-lg hover:brightness-110">
+        <span data-design-text-token="label-lg">Save &amp; Return</span>
+      </a>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const STORAGE_KEY = 'metro_dash_save_v1';
+      let saveData = {
+        highScore: 0,
+        coins: 120,
+        unlockedCharacters: ['dash'],
+        selectedCharacter: 'dash',
+        soundEnabled: true,
+        musicEnabled: true,
+        vibrationEnabled: true,
+        hintsEnabled: true,
+        language: 'en',
+        graphicsQuality: 'high'
+      };
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saveData = Object.assign({}, saveData, JSON.parse(raw));
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+        } catch (e) {}
+      }
+
+      function syncSwitch(btn, on) {
+        btn.setAttribute('aria-checked', String(on));
+        btn.className = 'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-state-change ' + (on ? 'bg-light-primary' : 'bg-light-outline');
+        btn.firstElementChild.className = 'inline-block h-5 w-5 rounded-full bg-light-on-primary transition-transform duration-state-change ' + (on ? 'translate-x-6' : 'translate-x-1');
+      }
+
+      const sfxBtn = document.getElementById('toggle-sfx');
+      const musicBtn = document.getElementById('toggle-music');
+      const vibBtn = document.getElementById('toggle-vibration');
+      const hintsBtn = document.getElementById('toggle-hints');
+      const langSelect = document.getElementById('select-language');
+      const gfxSelect = document.getElementById('select-graphics');
+
+      function render() {
+        syncSwitch(sfxBtn, saveData.soundEnabled !== false);
+        syncSwitch(musicBtn, saveData.musicEnabled !== false);
+        syncSwitch(vibBtn, saveData.vibrationEnabled !== false);
+        syncSwitch(hintsBtn, saveData.hintsEnabled !== false);
+        langSelect.value = saveData.language || 'en';
+        gfxSelect.value = saveData.graphicsQuality || 'high';
+        document.getElementById('saved-best').textContent = (saveData.highScore || 0).toLocaleString();
+      }
+
+      sfxBtn.addEventListener('click', () => { saveData.soundEnabled = !saveData.soundEnabled; persist(); render(); });
+      musicBtn.addEventListener('click', () => { saveData.musicEnabled = !(saveData.musicEnabled !== false); persist(); render(); });
+      vibBtn.addEventListener('click', () => { saveData.vibrationEnabled = !(saveData.vibrationEnabled !== false); persist(); render(); });
+      hintsBtn.addEventListener('click', () => { saveData.hintsEnabled = !saveData.hintsEnabled; persist(); render(); });
+      langSelect.addEventListener('change', () => { saveData.language = langSelect.value; persist(); });
+      gfxSelect.addEventListener('change', () => { saveData.graphicsQuality = gfxSelect.value; persist(); });
+
+      const confirmRow = document.getElementById('reset-confirm-row');
+      document.getElementById('reset-score-btn').addEventListener('click', () => { confirmRow.classList.remove('hidden'); });
+      document.getElementById('reset-cancel-btn').addEventListener('click', () => { confirmRow.classList.add('hidden'); });
+      document.getElementById('reset-confirm-btn').addEventListener('click', () => {
+        saveData.highScore = 0;
+        saveData.coins = 120;
+        saveData.unlockedCharacters = ['dash'];
+        saveData.selectedCharacter = 'dash';
+        persist();
+        confirmRow.classList.add('hidden');
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
