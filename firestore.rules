@@ -1,0 +1,222 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUpgradesMap(u) {
+      return u is map
+        && u.keys().hasAll(['jetpack', 'magnet', 'sneakers', 'multiplier'])
+        && u.keys().hasOnly(['jetpack', 'magnet', 'sneakers', 'multiplier'])
+        && u.jetpack is int && u.jetpack >= 1 && u.jetpack <= 5
+        && u.magnet is int && u.magnet >= 1 && u.magnet <= 5
+        && u.sneakers is int && u.sneakers >= 1 && u.sneakers <= 5
+        && u.multiplier is int && u.multiplier >= 1 && u.multiplier <= 5;
+    }
+
+    function isValidPlayerState(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'selectedCharacter',
+          'coins',
+          'highScore',
+          'totalGames',
+          'totalDistance',
+          'unlockedCharacters',
+          'upgrades',
+          'achievements',
+          'headstarts',
+          'dailyClaimed',
+          'milestoneClaimed',
+          'runsCompleted',
+          'soundEnabled',
+          'musicEnabled',
+          'vibrationEnabled',
+          'hintsEnabled',
+          'language',
+          'graphicsQuality',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'selectedCharacter',
+          'coins',
+          'highScore',
+          'totalGames',
+          'totalDistance',
+          'unlockedCharacters',
+          'upgrades',
+          'achievements',
+          'headstarts',
+          'dailyClaimed',
+          'milestoneClaimed',
+          'runsCompleted',
+          'soundEnabled',
+          'musicEnabled',
+          'vibrationEnabled',
+          'hintsEnabled',
+          'language',
+          'graphicsQuality',
+          'appliedSkinAssetId',
+          'appliedBackdropAssetId',
+          'appliedIconAssetId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 64
+        && data.selectedCharacter in ['dash', 'nova', 'kicks', 'volt']
+        && data.coins is int && data.coins >= 0 && data.coins <= 100000000
+        && data.highScore is int && data.highScore >= 0 && data.highScore <= 100000000
+        && data.totalGames is int && data.totalGames >= 0 && data.totalGames <= 10000000
+        && data.totalDistance is int && data.totalDistance >= 0 && data.totalDistance <= 1000000000
+        && data.unlockedCharacters is list && data.unlockedCharacters.size() >= 1 && data.unlockedCharacters.size() <= 10
+        && data.unlockedCharacters[0] is string
+        && data.unlockedCharacters.hasOnly(['dash', 'nova', 'kicks', 'volt'])
+        && isValidUpgradesMap(data.upgrades)
+        && data.achievements is list && data.achievements.size() <= 30
+        && (data.achievements.size() == 0 || data.achievements[0] is string)
+        && data.headstarts is int && data.headstarts >= 0 && data.headstarts <= 9999
+        && data.dailyClaimed is bool
+        && data.milestoneClaimed is bool
+        && data.runsCompleted is int && data.runsCompleted >= 0 && data.runsCompleted <= 10000000
+        && data.soundEnabled is bool
+        && data.musicEnabled is bool
+        && data.vibrationEnabled is bool
+        && data.hintsEnabled is bool
+        && data.language in ['en', 'es', 'fr']
+        && data.graphicsQuality in ['high', 'balanced']
+        && (!('appliedSkinAssetId' in data) || (data.appliedSkinAssetId is string && data.appliedSkinAssetId.size() <= 128))
+        && (!('appliedBackdropAssetId' in data) || (data.appliedBackdropAssetId is string && data.appliedBackdropAssetId.size() <= 128))
+        && (!('appliedIconAssetId' in data) || (data.appliedIconAssetId is string && data.appliedIconAssetId.size() <= 128))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() <= 254
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAiAsset(data, userId, assetId) {
+      return data.keys().hasAll(['id', 'uid', 'kind', 'prompt', 'dataUrl', 'createdAt'])
+        && data.keys().hasOnly(['id', 'uid', 'kind', 'prompt', 'dataUrl', 'createdAt'])
+        && data.id is string && data.id == assetId && isValidId(data.id)
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.kind in ['skin', 'backdrop', 'icon', 'art']
+        && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 500
+        && data.dataUrl is string && data.dataUrl.size() >= 1 && data.dataUrl.size() <= 450000
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidPlayerState(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidPlayerState(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'selectedCharacter',
+          'coins',
+          'highScore',
+          'totalGames',
+          'totalDistance',
+          'unlockedCharacters',
+          'upgrades',
+          'achievements',
+          'headstarts',
+          'dailyClaimed',
+          'milestoneClaimed',
+          'runsCompleted',
+          'soundEnabled',
+          'musicEnabled',
+          'vibrationEnabled',
+          'hintsEnabled',
+          'language',
+          'graphicsQuality',
+          'appliedSkinAssetId',
+          'appliedBackdropAssetId',
+          'appliedIconAssetId',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      match /private/info {
+        allow get: if isValidId(userId) && isOwner(userId);
+        allow list: if false;
+
+        allow create: if isValidId(userId)
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+
+        allow delete: if false;
+      }
+
+      match /aiAssets/{assetId} {
+        allow get: if isValidId(userId) && isValidId(assetId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(assetId)
+          && isOwner(userId)
+          && isValidAiAsset(incoming(), userId, assetId)
+          && incoming().createdAt == request.time;
+
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(assetId) && isOwner(userId);
+      }
+    }
+  }
+}

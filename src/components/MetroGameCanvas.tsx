@@ -19,6 +19,7 @@ import {
   detectSoftwareWebGL,
   disposeObjectTree,
   LANE_X,
+  loadDataUrlTexture,
   RunnerRig,
   TRACK_COUNT,
   TRACK_LENGTH,
@@ -102,6 +103,7 @@ export const MetroGameCanvas = forwardRef<GameEngineHandle, MetroGameCanvasProps
     const actionsRef = useRef<GameEngineHandle | null>(null);
     const rebuildCharRef = useRef<(() => void) | null>(null);
     const applyQualityRef = useRef<(() => void) | null>(null);
+    const applyBackdropRef = useRef<(() => void) | null>(null);
 
     useImperativeHandle(ref, () => ({
       startRun: () => actionsRef.current?.startRun(),
@@ -111,10 +113,15 @@ export const MetroGameCanvas = forwardRef<GameEngineHandle, MetroGameCanvasProps
       activateHeadstart: () => actionsRef.current?.activateHeadstart() ?? false,
     }));
 
-    // Rebuild 3D runner mesh when selected character changes
+    // Rebuild 3D runner mesh when selected character or custom AI skin changes
     useEffect(() => {
       rebuildCharRef.current?.();
-    }, [saveData.selectedCharacter]);
+    }, [saveData.selectedCharacter, saveData.appliedSkinUrl]);
+
+    // Apply custom AI station backdrop when changed
+    useEffect(() => {
+      applyBackdropRef.current?.();
+    }, [saveData.appliedBackdropUrl]);
 
     // Apply graphics quality updates cleanly
     useEffect(() => {
@@ -248,6 +255,41 @@ export const MetroGameCanvas = forwardRef<GameEngineHandle, MetroGameCanvasProps
         scene.add(cloud);
         skylineClouds.push(cloud);
       }
+
+      // Optional AI-generated station skyline backdrop billboard
+      const backdropMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.92,
+      });
+      const backdropMesh = new THREE.Mesh(new THREE.PlaneGeometry(110, 48), backdropMat);
+      backdropMesh.position.set(0, 22, -96);
+      backdropMesh.visible = false;
+      scene.add(backdropMesh);
+
+      let activeBackdropTex: THREE.Texture | null = null;
+      let cancelBackdropLoad: (() => void) | null = null;
+      applyBackdropRef.current = () => {
+        cancelBackdropLoad?.();
+        cancelBackdropLoad = null;
+        if (activeBackdropTex) {
+          activeBackdropTex.dispose();
+          activeBackdropTex = null;
+        }
+        const url = saveDataRef.current.appliedBackdropUrl;
+        if (url && url.startsWith('data:image/')) {
+          cancelBackdropLoad = loadDataUrlTexture(url, (tex) => {
+            activeBackdropTex = tex;
+            backdropMat.map = tex;
+            backdropMat.needsUpdate = true;
+            backdropMesh.visible = true;
+          });
+        } else {
+          backdropMat.map = null;
+          backdropMesh.visible = false;
+        }
+      };
+      applyBackdropRef.current();
 
       // Track segments pool (6 open-city segments + 3 illuminated tunnel segments)
       const trackSegments: { group: THREE.Group; isTunnel: boolean }[] = [];
@@ -426,6 +468,31 @@ export const MetroGameCanvas = forwardRef<GameEngineHandle, MetroGameCanvasProps
       let playerRig: RunnerRig = buildRunnerMesh(getCharConfig(), contactShadowTex, false);
       scene.add(playerRig.root);
 
+      let activeSkinTex: THREE.Texture | null = null;
+      let cancelSkinLoad: (() => void) | null = null;
+      const applyPlayerSkin = () => {
+        cancelSkinLoad?.();
+        cancelSkinLoad = null;
+        if (activeSkinTex) {
+          activeSkinTex.dispose();
+          activeSkinTex = null;
+        }
+        const url = saveDataRef.current.appliedSkinUrl;
+        if (url && url.startsWith('data:image/')) {
+          cancelSkinLoad = loadDataUrlTexture(url, (tex) => {
+            activeSkinTex = tex;
+            playerRig.jacketMat.map = tex;
+            playerRig.jacketMat.color.setHex(0xffffff);
+            playerRig.jacketMat.needsUpdate = true;
+          });
+        } else {
+          playerRig.jacketMat.map = null;
+          playerRig.jacketMat.color.setHex(getCharConfig().primaryColor);
+          playerRig.jacketMat.needsUpdate = true;
+        }
+      };
+      applyPlayerSkin();
+
       rebuildCharRef.current = () => {
         const pos = playerRig.root.position.clone();
         scene.remove(playerRig.root);
@@ -433,6 +500,7 @@ export const MetroGameCanvas = forwardRef<GameEngineHandle, MetroGameCanvasProps
         playerRig = buildRunnerMesh(getCharConfig(), contactShadowTex, false);
         playerRig.root.position.copy(pos);
         scene.add(playerRig.root);
+        applyPlayerSkin();
       };
 
       const inspectorRig = buildRunnerMesh(
@@ -1138,6 +1206,7 @@ export const MetroGameCanvas = forwardRef<GameEngineHandle, MetroGameCanvasProps
                   coins: runCoins,
                   distance: finalDist,
                   isNewRecord: finalScore > saveDataRef.current.highScore,
+                  durationSeconds: Math.max(1, Math.round(runTime)),
                 });
                 break;
               }
@@ -1240,6 +1309,10 @@ export const MetroGameCanvas = forwardRef<GameEngineHandle, MetroGameCanvasProps
 
       return () => {
         disposed = true;
+        cancelBackdropLoad?.();
+        cancelSkinLoad?.();
+        if (activeBackdropTex) activeBackdropTex.dispose();
+        if (activeSkinTex) activeSkinTex.dispose();
         cancelAnimationFrame(frameId);
         clearTimeout(timerId);
         window.removeEventListener('keydown', onKeyDown);

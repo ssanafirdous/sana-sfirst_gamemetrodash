@@ -1,12 +1,16 @@
-import { CharacterConfig, SaveData, UpgradeItem } from '../types/game';
+import { AiAsset, CharacterConfig, SaveData, UpgradeItem } from '../types/game';
 
 export const STORAGE_KEY = 'metro_dash_save_v1';
+export const AI_ASSETS_STORAGE_KEY = 'metro_dash_ai_assets_v1';
 
 export const DEFAULT_SAVE_DATA: SaveData = {
   highScore: 0,
   coins: 120,
+  totalGames: 0,
+  totalDistance: 0,
   unlockedCharacters: ['dash'],
   selectedCharacter: 'dash',
+  achievements: [],
   soundEnabled: true,
   musicEnabled: true,
   vibrationEnabled: true,
@@ -127,6 +131,7 @@ export function loadSaveData(): SaveData {
         Array.isArray(parsed.unlockedCharacters) && parsed.unlockedCharacters.length > 0
           ? parsed.unlockedCharacters
           : ['dash'],
+      achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
       upgrades: {
         ...DEFAULT_SAVE_DATA.upgrades,
         ...(parsed.upgrades || {}),
@@ -143,4 +148,43 @@ export function persistSaveData(data: SaveData): void {
   } catch {
     // Ignore storage quota errors
   }
+}
+
+export function loadLocalAiAssets(): AiAsset[] {
+  try {
+    const raw = localStorage.getItem(AI_ASSETS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as AiAsset[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function persistLocalAiAssets(assets: AiAsset[]): void {
+  try {
+    localStorage.setItem(AI_ASSETS_STORAGE_KEY, JSON.stringify(assets.slice(0, 12)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function evaluateAchievements(data: SaveData, lastRun?: { score: number; distance: number }): { code: string; title: string }[] {
+  const earned: { code: string; title: string }[] = [];
+  if ((data.runsCompleted || 0) >= 1) {
+    earned.push({ code: 'first_dash', title: 'First Metro Run' });
+  }
+  if (Math.max(data.highScore, lastRun?.score || 0) >= 1000) {
+    earned.push({ code: 'score_1k', title: '1,000 Point Sprinter' });
+  }
+  if (Math.max(data.highScore, lastRun?.score || 0) >= 5000) {
+    earned.push({ code: 'score_5k', title: '5,000 Point Legend' });
+  }
+  if ((data.totalDistance || 0) >= 1000) {
+    earned.push({ code: 'dist_1km', title: '1KM Track Runner' });
+  }
+  if (data.unlockedCharacters.length >= 2) {
+    earned.push({ code: 'crew_builder', title: 'Crew Collector' });
+  }
+  return earned;
 }

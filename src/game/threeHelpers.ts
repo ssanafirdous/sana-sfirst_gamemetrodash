@@ -234,6 +234,26 @@ export interface RunnerRig {
   flameL: THREE.Mesh;
   flameR: THREE.Mesh;
   shadowDisc: THREE.Mesh;
+  jacketMat: THREE.MeshStandardMaterial;
+}
+
+export function loadDataUrlTexture(
+  dataUrl: string,
+  onReady: (tex: THREE.Texture) => void
+): () => void {
+  let cancelled = false;
+  const img = new Image();
+  img.onload = () => {
+    if (cancelled) return;
+    const tex = new THREE.Texture(img);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    onReady(tex);
+  };
+  img.src = dataUrl;
+  return () => {
+    cancelled = true;
+  };
 }
 
 export function buildRunnerMesh(
@@ -441,7 +461,7 @@ export function buildRunnerMesh(
   shadowDisc.position.y = 0.03;
   root.add(shadowDisc);
 
-  return { root, bodyGroup, armL, armR, legL, legR, flameL, flameR, shadowDisc };
+  return { root, bodyGroup, armL, armR, legL, legR, flameL, flameR, shadowDisc, jacketMat };
 }
 
 export function disposeObjectTree(obj: THREE.Object3D) {

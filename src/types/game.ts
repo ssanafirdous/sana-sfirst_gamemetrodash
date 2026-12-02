@@ -5,7 +5,9 @@ export type GameScreen =
   | 'gameover'
   | 'characters'
   | 'shop'
-  | 'settings';
+  | 'settings'
+  | 'ai_hub'
+  | 'leaderboard';
 
 export type CharacterId = 'dash' | 'nova' | 'kicks' | 'volt';
 
@@ -14,6 +16,16 @@ export type UpgradeId = 'jetpack' | 'magnet' | 'sneakers' | 'multiplier';
 export type LanguageCode = 'en' | 'es' | 'fr';
 
 export type GraphicsQuality = 'high' | 'balanced';
+
+export type AiAssetKind = 'skin' | 'backdrop' | 'icon' | 'art';
+
+export interface AiAsset {
+  id: string;
+  kind: AiAssetKind;
+  prompt: string;
+  dataUrl: string;
+  createdAt: string;
+}
 
 export interface CharacterConfig {
   id: CharacterId;
@@ -41,8 +53,11 @@ export interface UpgradeItem {
 export interface SaveData {
   highScore: number;
   coins: number;
+  totalGames: number;
+  totalDistance: number;
   unlockedCharacters: CharacterId[];
   selectedCharacter: CharacterId;
+  achievements: string[];
   soundEnabled: boolean;
   musicEnabled: boolean;
   vibrationEnabled: boolean;
@@ -54,6 +69,12 @@ export interface SaveData {
   language: LanguageCode;
   graphicsQuality: GraphicsQuality;
   upgrades: Record<UpgradeId, number>;
+  appliedSkinAssetId?: string;
+  appliedBackdropAssetId?: string;
+  appliedIconAssetId?: string;
+  appliedSkinUrl?: string;
+  appliedBackdropUrl?: string;
+  appliedIconUrl?: string;
 }
 
 export interface ActiveEffects {
@@ -77,6 +98,55 @@ export interface RunSummary {
   coins: number;
   distance: number;
   isNewRecord: boolean;
+  durationSeconds?: number;
+}
+
+export interface LeaderboardEntry {
+  uid: string;
+  displayName: string;
+  avatarUrl: string | null;
+  bestScore: number;
+  totalDistance: number;
+  totalCoinsCollected: number;
+  totalRuns: number;
+}
+
+export interface PlayerAnalyticsData {
+  stats: {
+    playerUid: string;
+    bestScore: number;
+    totalDistance: number;
+    totalCoinsCollected: number;
+    totalRuns: number;
+  };
+  recentSessions: {
+    id: number;
+    characterId: string;
+    score: number;
+    coinsCollected: number;
+    distanceMeters: number;
+    durationSeconds: number;
+    createdAt: string;
+  }[];
+  purchases: {
+    id: number;
+    itemType: string;
+    itemId: string;
+    coinCost: number;
+    createdAt: string;
+  }[];
+  characters: {
+    id: number;
+    characterId: string;
+    runsCount: number;
+    unlockedAt: string;
+  }[];
+  achievements: {
+    id: number;
+    achievementCode: string;
+    title: string;
+    unlockedAt: string;
+  }[];
 }
 
 export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
@@ -87,6 +157,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     runners: 'Runners',
     shop: 'Shop',
     settings: 'Settings',
+    aiHub: 'AI Hub',
+    leaderboard: 'Ranks',
     selectRunner: 'Select Runner',
     selectRunnerSub: 'Unique outfits & aerial tricks',
     metroShop: 'Metro Shop',
@@ -115,6 +187,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     runners: 'Corredores',
     shop: 'Tienda',
     settings: 'Ajustes',
+    aiHub: 'Estudio IA',
+    leaderboard: 'Ranking',
     selectRunner: 'Elegir Corredor',
     selectRunnerSub: 'Atuendos únicos y acrobacias',
     metroShop: 'Tienda Metro',
@@ -143,6 +217,8 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     runners: 'Coureurs',
     shop: 'Boutique',
     settings: 'Paramètres',
+    aiHub: 'Studio IA',
+    leaderboard: 'Classement',
     selectRunner: 'Choisir Coureur',
     selectRunnerSub: 'Tenues uniques et figures',
     metroShop: 'Boutique Métro',

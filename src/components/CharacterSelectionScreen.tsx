@@ -92,7 +92,11 @@ export function CharacterSelectionScreen({
           title="Click to preview jump trick"
           className="relative w-full h-56 md:h-64 rounded-xl bg-dark-surface-container border-2 border-light-primary overflow-hidden cursor-pointer"
         >
-          <CharacterPreviewCanvas character={activeCfg} trickTrigger={trickTrigger} />
+          <CharacterPreviewCanvas
+            character={activeCfg}
+            trickTrigger={trickTrigger}
+            skinUrl={saveData.appliedSkinUrl}
+          />
           <div className="absolute inset-x-0 bottom-0 p-gutter-md bg-gradient-to-t from-black/75 via-black/45 to-transparent flex items-end justify-between gap-gutter-sm pointer-events-none">
             <div>
               <span className="font-body text-label-sm text-gold uppercase tracking-wide block">

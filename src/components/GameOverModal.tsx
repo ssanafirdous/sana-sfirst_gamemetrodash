@@ -32,7 +32,11 @@ export function GameOverModal({
         {/* Top Status & Animated 3D Runner Vignette */}
         <header className="flex flex-col items-center gap-gutter-xs">
           <div className="w-full h-32 rounded-lg bg-dark-surface-container border-2 border-light-error/60 overflow-hidden mb-1">
-            <CharacterPreviewCanvas character={activeChar} mode="busted" />
+            <CharacterPreviewCanvas
+              character={activeChar}
+              mode="busted"
+              skinUrl={saveData.appliedSkinUrl}
+            />
           </div>
 
           {summary.isNewRecord && (

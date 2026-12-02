@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "PlayerPublicState": {
+      "title": "PlayerPublicState",
+      "description": "Real-time runner profile, progression, upgrades, and preferences synchronized across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "selectedCharacter": {
+          "type": "string",
+          "enum": ["dash", "nova", "kicks", "volt"]
+        },
+        "coins": {
+          "type": "integer"
+        },
+        "highScore": {
+          "type": "integer"
+        },
+        "totalGames": {
+          "type": "integer"
+        },
+        "totalDistance": {
+          "type": "integer"
+        },
+        "unlockedCharacters": {
+          "type": "array"
+        },
+        "upgrades": {
+          "type": "object"
+        },
+        "achievements": {
+          "type": "array"
+        },
+        "headstarts": {
+          "type": "integer"
+        },
+        "dailyClaimed": {
+          "type": "boolean"
+        },
+        "milestoneClaimed": {
+          "type": "boolean"
+        },
+        "runsCompleted": {
+          "type": "integer"
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "musicEnabled": {
+          "type": "boolean"
+        },
+        "vibrationEnabled": {
+          "type": "boolean"
+        },
+        "hintsEnabled": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "es", "fr"]
+        },
+        "graphicsQuality": {
+          "type": "string",
+          "enum": ["high", "balanced"]
+        },
+        "appliedSkinAssetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "appliedBackdropAssetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "appliedIconAssetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "selectedCharacter",
+        "coins",
+        "highScore",
+        "unlockedCharacters",
+        "upgrades",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlayerPrivateInfo": {
+      "title": "PlayerPrivateInfo",
+      "description": "Isolated PII document containing player email and private metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "PlayerAiAsset": {
+      "title": "PlayerAiAsset",
+      "description": "Saved AI-generated runner skin, backdrop, or icon thumbnail owned by the player.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["skin", "backdrop", "icon", "art"]
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "dataUrl": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "uid", "kind", "prompt", "dataUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerPublicState" },
+      "description": "Player real-time profile and game-state document owned by userId."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/PlayerPrivateInfo" },
+      "description": "Private PII sub-document strictly accessible only to the owning userId."
+    },
+    "/users/{userId}/aiAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/PlayerAiAsset" },
+      "description": "AI-generated runner skins, backdrops, and icons saved by the owning userId."
+    }
+  }
+}

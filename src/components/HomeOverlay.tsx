@@ -1,26 +1,39 @@
+import { User } from 'firebase/auth';
 import { SaveData, t } from '../types/game';
 import { CHARACTERS } from '../utils/storage';
 
 interface HomeOverlayProps {
   saveData: SaveData;
+  user: User | null;
   onPlay: () => void;
   onOpenCharacters: () => void;
   onOpenShop: () => void;
   onOpenSettings: () => void;
+  onOpenProfile: () => void;
+  onOpenAiHub: () => void;
+  onOpenVoiceCoach: () => void;
+  onOpenLeaderboard: () => void;
   onToggleSound: () => void;
 }
 
 export function HomeOverlay({
   saveData,
+  user,
   onPlay,
   onOpenCharacters,
   onOpenShop,
   onOpenSettings,
+  onOpenProfile,
+  onOpenAiHub,
+  onOpenVoiceCoach,
+  onOpenLeaderboard,
   onToggleSound,
 }: HomeOverlayProps) {
   const activeChar =
     CHARACTERS.find((c) => c.id === saveData.selectedCharacter) || CHARACTERS[0];
   const lang = saveData.language || 'en';
+  const avatarSrc = saveData.appliedIconUrl || user?.photoURL || null;
+  const playerLabel = user ? user.displayName || user.email?.split('@')[0] || 'Runner' : 'Guest';
 
   return (
     <main className="animate-screen-enter fixed inset-0 z-30 flex flex-col justify-between p-gutter-md md:p-gutter-lg pointer-events-none">
@@ -28,6 +41,36 @@ export function HomeOverlay({
       <div className="w-full flex flex-col items-center gap-gutter-md">
         <div className="max-w-5xl w-full mx-auto flex items-center justify-between gap-gutter-sm pointer-events-auto">
           <div className="flex items-center gap-gutter-sm flex-wrap">
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              aria-label="Open player profile"
+              className="inline-flex items-center gap-1.5 pl-1.5 pr-gutter-md py-1.5 min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant transition-transform duration-150 hover:bg-light-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+            >
+              {avatarSrc ? (
+                <img
+                  src={avatarSrc}
+                  alt="Player avatar"
+                  className="w-7 h-7 rounded-full object-cover border border-gold shrink-0"
+                />
+              ) : (
+                <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    person
+                  </span>
+                </span>
+              )}
+              <span className="font-body text-label-lg max-w-[96px] truncate">
+                {playerLabel}
+              </span>
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  user ? 'bg-success' : 'bg-light-outline'
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
             <div className="flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant">
               <span
                 className="material-symbols-outlined text-title-md text-light-primary"
@@ -58,7 +101,19 @@ export function HomeOverlay({
             </div>
           </div>
 
-          <div className="flex items-center gap-gutter-sm">
+          <div className="flex items-center gap-gutter-sm shrink-0">
+            <button
+              type="button"
+              onClick={onOpenVoiceCoach}
+              aria-label="Open Dash Voice Coach"
+              title="Dash Coach Voice Assistant"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary border-2 border-light-outline-variant transition-transform duration-150 hover:bg-light-surface-container active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+                mic
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={onToggleSound}
@@ -104,7 +159,7 @@ export function HomeOverlay({
       </div>
 
       {/* Bottom Action Dock */}
-      <div className="max-w-md w-full mx-auto flex flex-col gap-gutter-sm pointer-events-auto pb-gutter-sm">
+      <div className="max-w-lg w-full mx-auto flex flex-col gap-gutter-sm pointer-events-auto pb-gutter-sm">
         <button
           type="button"
           onClick={onPlay}
@@ -124,7 +179,7 @@ export function HomeOverlay({
           <button
             type="button"
             onClick={onOpenCharacters}
-            className="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-150 hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-150 hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
           >
             <span
               className="material-symbols-outlined text-title-md text-light-primary"
@@ -139,7 +194,7 @@ export function HomeOverlay({
           <button
             type="button"
             onClick={onOpenShop}
-            className="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-150 hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-150 hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
           >
             <span
               className="material-symbols-outlined text-title-md text-warning"
@@ -154,7 +209,7 @@ export function HomeOverlay({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-150 hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-gutter-sm py-3 min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-150 hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
           >
             <span
               className="material-symbols-outlined text-title-md text-light-secondary"
@@ -163,6 +218,38 @@ export function HomeOverlay({
               tune
             </span>
             <span className="whitespace-nowrap shrink-0">{t(lang, 'settings')}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-gutter-sm">
+          <button
+            type="button"
+            onClick={onOpenAiHub}
+            className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-3 min-h-[44px] rounded-full bg-dark-surface-container text-gold border-b-4 border-dark-outline-variant font-body text-label-lg transition-transform duration-150 hover:brightness-110 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+          >
+            <span
+              className="material-symbols-outlined text-title-md text-gold"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+              aria-hidden="true"
+            >
+              auto_awesome
+            </span>
+            <span className="whitespace-nowrap shrink-0">{t(lang, 'aiHub')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenLeaderboard}
+            className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-3 min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface border-b-4 border-light-outline-variant font-body text-label-lg transition-transform duration-150 hover:bg-light-surface-container active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+          >
+            <span
+              className="material-symbols-outlined text-title-md text-light-tertiary"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+              aria-hidden="true"
+            >
+              leaderboard
+            </span>
+            <span className="whitespace-nowrap shrink-0">{t(lang, 'leaderboard')}</span>
           </button>
         </div>
       </div>

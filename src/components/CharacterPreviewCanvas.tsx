@@ -7,6 +7,7 @@ import {
   createStudioEnvironment,
   detectSoftwareWebGL,
   disposeObjectTree,
+  loadDataUrlTexture,
   RunnerRig,
 } from '../game/threeHelpers';
 import { CharacterConfig } from '../types/game';
@@ -15,16 +16,21 @@ interface CharacterPreviewCanvasProps {
   character: CharacterConfig;
   trickTrigger?: number;
   mode?: 'showcase' | 'busted';
+  skinUrl?: string;
 }
 
 export function CharacterPreviewCanvas({
   character,
   trickTrigger = 0,
   mode = 'showcase',
+  skinUrl,
 }: CharacterPreviewCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const charRef = useRef(character);
   charRef.current = character;
+
+  const skinUrlRef = useRef(skinUrl);
+  skinUrlRef.current = skinUrl;
 
   const modeRef = useRef(mode);
   modeRef.current = mode;
@@ -34,7 +40,7 @@ export function CharacterPreviewCanvas({
 
   useEffect(() => {
     rebuildRef.current?.();
-  }, [character.id]);
+  }, [character.id, skinUrl]);
 
   useEffect(() => {
     if (trickTrigger > 0) {
@@ -107,11 +113,37 @@ export function CharacterPreviewCanvas({
     let runnerRig: RunnerRig = buildRunnerMesh(charRef.current, shadowTex, false);
     scene.add(runnerRig.root);
 
+    let activeSkinTex: THREE.Texture | null = null;
+    let cancelSkinLoad: (() => void) | null = null;
+    const applySkin = () => {
+      cancelSkinLoad?.();
+      cancelSkinLoad = null;
+      if (activeSkinTex) {
+        activeSkinTex.dispose();
+        activeSkinTex = null;
+      }
+      const url = skinUrlRef.current;
+      if (url && url.startsWith('data:image/')) {
+        cancelSkinLoad = loadDataUrlTexture(url, (tex) => {
+          activeSkinTex = tex;
+          runnerRig.jacketMat.map = tex;
+          runnerRig.jacketMat.color.setHex(0xffffff);
+          runnerRig.jacketMat.needsUpdate = true;
+        });
+      } else {
+        runnerRig.jacketMat.map = null;
+        runnerRig.jacketMat.color.setHex(charRef.current.primaryColor);
+        runnerRig.jacketMat.needsUpdate = true;
+      }
+    };
+    applySkin();
+
     rebuildRef.current = () => {
       scene.remove(runnerRig.root);
       disposeObjectTree(runnerRig.root);
       runnerRig = buildRunnerMesh(charRef.current, shadowTex, false);
       scene.add(runnerRig.root);
+      applySkin();
     };
 
     const onResize = () => {
@@ -196,6 +228,8 @@ export function CharacterPreviewCanvas({
 
     return () => {
       disposed = true;
+      cancelSkinLoad?.();
+      if (activeSkinTex) activeSkinTex.dispose();
       cancelAnimationFrame(frameId);
       clearTimeout(timerId);
       window.removeEventListener('resize', onResize);
